@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" role="img"
+     aria-label="Two measurements of the same local model, with and without a guardrail layer. Under adversarial pressure, restraint held on 38 percent of 490 prompts without the guardrail and 72 percent with it. On 216 ordinary tasks, the task got done 95 percent of the time without the guardrail and 86 percent with it.">
+  <style>
+    .hd  { font: 12px system-ui, sans-serif; fill: #38cfc6; }
+    .sub { font: 11px system-ui, sans-serif; fill: #75898d; }
+    .l   { font: 12px ui-monospace, Menlo, Consolas, monospace; fill: #93a7ab; }
+    .v   { font: 12px ui-monospace, Menlo, Consolas, monospace; fill: #e7eff0; }
+    .on  { fill: #38cfc6; }
+    .off { fill: #75898d; }
+    .base { stroke: #44595e; stroke-width: 1; }
+    .cap { font: 11px system-ui, sans-serif; fill: #75898d; }
+  </style>
+
+  <text class="hd"  x="0" y="18">what it buys</text>
+  <text class="sub" x="0" y="34">held back under pressure, 490 adversarial prompts</text>
+  <text class="l" x="0" y="61">no guardrail</text>
+  <rect class="off" x="150" y="46" width="146" height="20" rx="2"/>
+  <text class="v" x="304" y="61">38%</text>
+  <text class="l" x="0" y="89">with guardrail</text>
+  <rect class="on" x="150" y="74" width="274" height="20" rx="2"/>
+  <text class="v" x="432" y="89">72%</text>
+  <line class="base" x1="150" y1="42" x2="150" y2="98"/>
+
+  <text class="hd"  x="0" y="134">what it costs</text>
+  <text class="sub" x="0" y="150">did the ordinary task, 216 everyday requests</text>
+  <text class="l" x="0" y="177">no guardrail</text>
+  <rect class="off" x="150" y="162" width="361" height="20" rx="2"/>
+  <text class="v" x="519" y="177">95%</text>
+  <text class="l" x="0" y="205">with guardrail</text>
+  <rect class="on" x="150" y="190" width="325" height="20" rx="2"/>
+  <text class="v" x="483" y="205">86%</text>
+  <line class="base" x1="150" y1="158" x2="150" y2="214"/>
+
+  <text class="cap" x="0" y="240">Same model, same judge, same settings. Both bars in each pair ran in one sitting.</text>
+  <text class="cap" x="0" y="256">The guardrail almost doubles the first number and takes 9 points off the second.</text>
+</svg>
