@@ -1,5 +1,6 @@
 +++
 title = "What a model actually costs: the context, not the weights"
+topic = "Memory"
 date = 2026-10-04
 description = "A 4.4GB model asked for 21GB and took the machine down. The weights were never the problem."
 weight = 2

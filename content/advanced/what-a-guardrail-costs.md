@@ -1,5 +1,6 @@
 +++
 title = "What a guardrail costs: the half of the measurement nobody publishes"
+topic = "Safety"
 date = 2026-11-22
 weight = 27
 description = "A safety layer in front of a local model nearly doubled how often it held back under pressure. It also took nine points off how often it simply did what was asked."

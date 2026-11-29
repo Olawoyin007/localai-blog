@@ -1,0 +1,2 @@
+{{/* The small topic tag above a title. Reads a post's `topic` field; posts without one show nothing. */}}
+{{- with .Params.topic -}}<span class="topic">{{ . }}</span>{{- end -}}

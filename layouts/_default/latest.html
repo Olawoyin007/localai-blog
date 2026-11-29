@@ -8,6 +8,7 @@
   {{ $posts := where .Site.RegularPages "Type" "in" (slice "beginner" "advanced" "wellbeing") }}
   {{ range $posts.ByLastmod.Reverse }}
   <article class="post-card">
+    {{ partial "topic.html" . }}
     <a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2></a>
     <div class="meta">
       <span class="section">{{ .CurrentSection.Title }}</span>

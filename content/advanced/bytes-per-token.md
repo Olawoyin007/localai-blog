@@ -1,5 +1,6 @@
 +++
 title = "Bytes per token: why my 122B model is faster than my 27B"
+topic = "Speed"
 date = 2026-09-23
 description = "Why a 122B model can answer faster than a 27B on the same machine, and the one line of arithmetic that predicts it."
 weight = 4

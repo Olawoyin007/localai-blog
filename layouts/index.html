@@ -12,6 +12,7 @@
   {{ $paginator := .Paginate $posts }}
   {{ range $paginator.Pages }}
   <article class="post-card">
+    {{ partial "topic.html" . }}
     <a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2></a>
     <div class="meta">
       <span class="section">{{ .CurrentSection.Title }}</span>

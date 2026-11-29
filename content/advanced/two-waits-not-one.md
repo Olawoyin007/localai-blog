@@ -1,5 +1,6 @@
 +++
 title = "Two waits, not one: why a fast model goes slow on a long document"
+topic = "Speed"
 date = 2026-11-17
 weight = 20
 description = "The pause after you press enter and the speed of the typing afterwards are two different jobs. A long document makes one of them 250 times longer and the other a third slower."

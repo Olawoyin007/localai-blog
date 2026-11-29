@@ -1,5 +1,6 @@
 +++
 title = "Every meter lied: measuring what a model actually costs"
+topic = "Memory"
 date = 2026-10-07
 description = "Every tool that reports memory on this box was wrong, one of them by a factor of three. The only honest meter is a before and after."
 weight = 8

@@ -1,5 +1,6 @@
 +++
 title = "Two settings that were off, and the speedup that wasn't there"
+topic = "Speed"
 date = 2026-11-05
 weight = 9
 description = "Flash attention and a quantised KV cache cut one model's footprint by 42% for no speed cost. The 4x speedup I measured first turned out to be a cold machine."

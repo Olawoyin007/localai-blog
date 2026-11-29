@@ -135,6 +135,20 @@ a { color: var(--link); }
 }
 .post-card a:hover h2 { color: var(--link); }
 
+/* Topic tag above a title (Memory, Speed, ...) - square corners, so it never reads as the authorship pill */
+.topic {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  margin-bottom: 0.4rem;
+}
+
 /* Meta row (section + tag + date) - monospace labels */
 .meta {
   display: flex;

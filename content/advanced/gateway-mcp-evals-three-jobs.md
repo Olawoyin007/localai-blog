@@ -1,5 +1,6 @@
 +++
 title = "Gateway, MCP, evals: three jobs people keep mixing up"
+topic = "Tools"
 date = 2026-08-30
 weight = 21
 description = "The gateway picks which model answers, MCP decides what it can reach, and evals say whether the answer was any good. Doing one says nothing about the other two."

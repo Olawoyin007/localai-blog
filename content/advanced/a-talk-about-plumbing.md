@@ -1,5 +1,6 @@
 +++
 title = "I gave a talk about the plumbing"
+topic = "Talk"
 date = 2026-10-16
 weight = 14
 description = "A talk at Community Over Code in Glasgow, about running local models as scheduled work, and the one question I could not answer."
