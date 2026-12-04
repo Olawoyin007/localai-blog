@@ -3,7 +3,7 @@ title = "Same model, two machines: different answers, and sometimes a different 
 topic = "Safety"
 machines = ["DGX Spark", "RTX 4070"]
 date = 2026-12-04
-weight = 30
+weight = 6
 description = "The same model, with the same weights and settings, gave different answers on two of my machines for most of 490 prompts. For one model, that moved its safety score by five points."
 authorship = "human-ai"
 +++
