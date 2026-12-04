@@ -1,2 +1,4 @@
-{{/* The small topic tag above a title. Reads a post's `topic` field; posts without one show nothing. */}}
+{{/* The small topic tag above a title. Reads a post's `topic` field; posts without one show nothing.
+     A post measured on more than one machine also names them, from its `machines` field. */}}
 {{- with .Params.topic -}}<span class="topic">{{ . }}</span>{{- end -}}
+{{- with .Params.machines -}}<span class="machines">{{ delimit . " vs " }}</span>{{- end -}}

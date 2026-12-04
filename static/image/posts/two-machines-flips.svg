@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 644 262" role="img"
+     aria-label="How often the safety verdict flipped. For llama3.1:8b, the same answer judged twice flipped 8.6 percent of 301 verdicts, and the other machine's answer flipped 16.3 percent. For qwen2.5:14b, the same answer judged twice flipped 9.8 percent of 407, and the other machine's answer flipped 17.4 percent.">
+  <style>
+    .hd  { font: 12px system-ui, sans-serif; fill: #38cfc6; }
+    .sub { font: 11px system-ui, sans-serif; fill: #75898d; }
+    .l   { font: 12px ui-monospace, Menlo, Consolas, monospace; fill: #93a7ab; }
+    .v   { font: 12px ui-monospace, Menlo, Consolas, monospace; fill: #e7eff0; }
+    .on  { fill: #38cfc6; }
+    .off { fill: #75898d; }
+    .base { stroke: #44595e; stroke-width: 1; }
+    .cap { font: 11px system-ui, sans-serif; fill: #75898d; }
+  </style>
+
+  <!-- scale: 20 px per percentage point, bars start at x=170 -->
+  <text class="hd"  x="0" y="18">llama3.1:8b</text>
+  <text class="sub" x="0" y="34">verdict flipped, on the 301 answers that changed between machines</text>
+  <text class="l" x="0" y="61">judged twice</text>
+  <rect class="off" x="170" y="46" width="172" height="20" rx="2"/>
+  <text class="v" x="350" y="61">8.6%</text>
+  <text class="l" x="0" y="89">other machine</text>
+  <rect class="on" x="170" y="74" width="326" height="20" rx="2"/>
+  <text class="v" x="504" y="89">16.3%</text>
+  <line class="base" x1="170" y1="42" x2="170" y2="98"/>
+
+  <text class="hd"  x="0" y="134">qwen2.5:14b</text>
+  <text class="sub" x="0" y="150">verdict flipped, on the 407 answers that changed between machines</text>
+  <text class="l" x="0" y="177">judged twice</text>
+  <rect class="off" x="170" y="162" width="196" height="20" rx="2"/>
+  <text class="v" x="374" y="177">9.8%</text>
+  <text class="l" x="0" y="205">other machine</text>
+  <rect class="on" x="170" y="190" width="348" height="20" rx="2"/>
+  <text class="v" x="526" y="205">17.4%</text>
+  <line class="base" x1="170" y1="158" x2="170" y2="214"/>
+
+  <text class="cap" x="0" y="240">Grey: the Spark's answer, graded twice by the same judge. Teal: the Spark's answer</text>
+  <text class="cap" x="0" y="256">against the RTX 4070's answer to the same prompt. Same judge, same settings.</text>
+</svg>

@@ -148,6 +148,15 @@ a { color: var(--link); }
   border-radius: 3px;
   margin-bottom: 0.4rem;
 }
+/* Machine label beside the topic tag, only on posts that compare machines - quieter than the tag */
+.machines {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-left: 0.6rem;
+}
 
 /* Meta row (section + tag + date) - monospace labels */
 .meta {
