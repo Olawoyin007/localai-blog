@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" role="img"
+     aria-label="The model name llama3.1:8b-instruct-q4_K_M split into its pieces: llama is the family, who made it; 3.1 is the version; the colon is where the tag starts and picks the file; 8b is the size, 8 billion; instruct means it is for chatting, text would be the raw model; q4_K_M is the shrink level, 4-bit, medium.">
+  <style>
+    .nm { font-size: 26px; font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; fill: #e7eff0; }
+    .hy { font-size: 26px; font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; fill: #75898d; }
+    .br { stroke: #38cfc6; stroke-width: 2; stroke-linecap: round; }
+    .ld { stroke: #44595e; stroke-width: 1; }
+    .lb { font: 13px system-ui, sans-serif; fill: #38cfc6; }
+    .sb { font: 11px system-ui, sans-serif; fill: #93a7ab; }
+  </style>
+  <text class="nm" x="117.8" y="118" text-anchor="middle">l</text>
+  <text class="nm" x="133.4" y="118" text-anchor="middle">l</text>
+  <text class="nm" x="149.0" y="118" text-anchor="middle">a</text>
+  <text class="nm" x="164.6" y="118" text-anchor="middle">m</text>
+  <text class="nm" x="180.2" y="118" text-anchor="middle">a</text>
+  <line class="br" x1="112.0" y1="88" x2="186.0" y2="88"/>
+  <line class="ld" x1="149.0" y1="88" x2="149.0" y2="66"/>
+  <text class="lb" x="149.0" y="42" text-anchor="middle">family</text>
+  <text class="sb" x="149.0" y="58" text-anchor="middle">who made it</text>
+  <text class="nm" x="195.8" y="118" text-anchor="middle">3</text>
+  <text class="nm" x="211.4" y="118" text-anchor="middle">.</text>
+  <text class="nm" x="227.0" y="118" text-anchor="middle">1</text>
+  <line class="br" x1="190.0" y1="130" x2="232.8" y2="130"/>
+  <line class="ld" x1="211.4" y1="130" x2="211.4" y2="152"/>
+  <text class="lb" x="211.4" y="170" text-anchor="middle">version</text>
+  <text class="nm" x="242.6" y="118" text-anchor="middle">:</text>
+  <line class="br" x1="236.8" y1="88" x2="248.4" y2="88"/>
+  <line class="ld" x1="242.6" y1="88" x2="242.6" y2="66"/>
+  <text class="lb" x="242.6" y="42" text-anchor="middle">tag starts</text>
+  <text class="sb" x="242.6" y="58" text-anchor="middle">picks the file</text>
+  <text class="nm" x="258.2" y="118" text-anchor="middle">8</text>
+  <text class="nm" x="273.8" y="118" text-anchor="middle">b</text>
+  <line class="br" x1="252.4" y1="130" x2="279.6" y2="130"/>
+  <line class="ld" x1="266.0" y1="130" x2="266.0" y2="152"/>
+  <text class="lb" x="266.0" y="170" text-anchor="middle">size</text>
+  <text class="sb" x="266.0" y="186" text-anchor="middle">8 billion</text>
+  <text class="hy" x="289.4" y="118" text-anchor="middle">-</text>
+  <text class="nm" x="305.0" y="118" text-anchor="middle">i</text>
+  <text class="nm" x="320.6" y="118" text-anchor="middle">n</text>
+  <text class="nm" x="336.2" y="118" text-anchor="middle">s</text>
+  <text class="nm" x="351.8" y="118" text-anchor="middle">t</text>
+  <text class="nm" x="367.4" y="118" text-anchor="middle">r</text>
+  <text class="nm" x="383.0" y="118" text-anchor="middle">u</text>
+  <text class="nm" x="398.6" y="118" text-anchor="middle">c</text>
+  <text class="nm" x="414.2" y="118" text-anchor="middle">t</text>
+  <line class="br" x1="299.2" y1="88" x2="420.0" y2="88"/>
+  <line class="ld" x1="359.6" y1="88" x2="359.6" y2="66"/>
+  <text class="lb" x="359.6" y="42" text-anchor="middle">for chatting</text>
+  <text class="sb" x="359.6" y="58" text-anchor="middle">(text = raw)</text>
+  <text class="hy" x="429.8" y="118" text-anchor="middle">-</text>
+  <text class="nm" x="445.4" y="118" text-anchor="middle">q</text>
+  <text class="nm" x="461.0" y="118" text-anchor="middle">4</text>
+  <text class="nm" x="476.6" y="118" text-anchor="middle">_</text>
+  <text class="nm" x="492.2" y="118" text-anchor="middle">K</text>
+  <text class="nm" x="507.8" y="118" text-anchor="middle">_</text>
+  <text class="nm" x="523.4" y="118" text-anchor="middle">M</text>
+  <line class="br" x1="439.6" y1="130" x2="529.2" y2="130"/>
+  <line class="ld" x1="484.4" y1="130" x2="484.4" y2="152"/>
+  <text class="lb" x="484.4" y="170" text-anchor="middle">shrink level</text>
+  <text class="sb" x="484.4" y="186" text-anchor="middle">4-bit, medium</text>
+</svg>
