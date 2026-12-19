@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" role="img"
+     aria-label="A timeline from 2023 to 2027. Gemma 4 read text up to its cutoff in January 2025. After the cutoff, out of its reach: the DGX Spark got its name in March 2025, the World Cup final was on 19 July 2026, and I asked it on 19 December 2026.">
+  <style>
+    .known { fill: #38cfc6; fill-opacity: 0.14; }
+    .ax  { stroke: #44595e; stroke-width: 1.5; }
+    .tk  { stroke: #44595e; stroke-width: 1; }
+    .yr  { font: 11px system-ui, sans-serif; fill: #93a7ab; }
+    .cut { stroke: #38cfc6; stroke-width: 2; }
+    .hd  { font: 12px system-ui, sans-serif; fill: #38cfc6; }
+    .hd2 { font: 12px system-ui, sans-serif; fill: #e7eff0; }
+    .dot { fill: #e7eff0; stroke: #0c1317; stroke-width: 2; }
+    .ld  { stroke: #44595e; stroke-width: 1; }
+    .lb  { font: 12px system-ui, sans-serif; fill: #e7eff0; }
+    .sb  { font: 11px system-ui, sans-serif; fill: #93a7ab; }
+  </style>
+  <rect class="known" x="40" y="66" width="285.8" height="28" rx="3"/>
+  <line class="ax" x1="40" y1="80" x2="600" y2="80"/>
+  <line class="tk" x1="40.0" y1="94" x2="40.0" y2="100"/>
+  <text class="yr" x="40.0" y="113" text-anchor="middle">2023</text>
+  <line class="tk" x1="180.0" y1="94" x2="180.0" y2="100"/>
+  <text class="yr" x="180.0" y="113" text-anchor="middle">2024</text>
+  <line class="tk" x1="320.0" y1="94" x2="320.0" y2="100"/>
+  <text class="yr" x="320.0" y="113" text-anchor="middle">2025</text>
+  <line class="tk" x1="460.0" y1="94" x2="460.0" y2="100"/>
+  <text class="yr" x="460.0" y="113" text-anchor="middle">2026</text>
+  <line class="tk" x1="600.0" y1="94" x2="600.0" y2="100"/>
+  <text class="yr" x="600.0" y="113" text-anchor="middle">2027</text>
+  <line class="cut" x1="325.8" y1="40" x2="325.8" y2="100"/>
+  <text class="hd" x="319.8" y="34" text-anchor="end">what it read</text>
+  <text class="hd2" x="331.8" y="34">cutoff, Jan 2025</text>
+  <circle class="dot" cx="350.3" cy="80" r="5"/>
+  <line class="ld" x1="350.3" y1="86" x2="350.3" y2="128"/>
+  <text class="lb" x="350.3" y="144" text-anchor="middle">DGX Spark named</text>
+  <text class="sb" x="350.3" y="159" text-anchor="middle">Mar 2025</text>
+  <circle class="dot" cx="537.0" cy="80" r="5"/>
+  <line class="ld" x1="537.0" y1="86" x2="537.0" y2="128"/>
+  <text class="lb" x="537.0" y="144" text-anchor="middle">World Cup final</text>
+  <text class="sb" x="537.0" y="159" text-anchor="middle">19 Jul 2026</text>
+  <circle class="dot" cx="595.3" cy="80" r="5"/>
+  <line class="ld" x1="595.3" y1="74" x2="595.3" y2="40"/>
+  <text class="lb" x="600.3" y="20" text-anchor="end">I ask it</text>
+  <text class="sb" x="600.3" y="35" text-anchor="end">19 Dec 2026</text>
+</svg>
