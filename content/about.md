@@ -20,7 +20,7 @@ There are three kinds of posts here:
 
 - **Intro** - plain-words guides to local AI, without assuming you already know the jargon.
 - **Plumbing** - the engineering underneath: models, memory, serving, gateways, agents, and the things that make them work.
-- **Wellbeing** - small thoughts about keeping a healthier relationship with the technology we use.
+- **Pause** - small thoughts about keeping a healthier relationship with the technology we use.
 
 The aim is simple: to help more people run AI on their own hardware - even if that hardware is just a phone. You don't need the biggest model, and you don't need to choose between local and cloud. You can start with what you have, learn how it works, and see what you can do with it.
 
