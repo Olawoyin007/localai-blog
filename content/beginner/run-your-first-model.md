@@ -8,14 +8,14 @@ authorship = "human-ai"
 
 Here is a small promise: on the computer you already own, you will soon be talking to an AI that runs entirely on your own machine. No account, no internet once it is set up, and nothing you type goes anywhere.
 
-How long it takes is mostly down to one thing: your internet. The setup is a few minutes of clicking. The model itself is about a gigabyte to download, which might be two minutes on fast fibre or twenty on a slow line. The *work* is quick; the waiting is just your download. So no false "ten minutes" promise here, it depends on your connection.
+How long it takes is mostly down to one thing: your internet. The setup is a few minutes of clicking. The model itself is a bit over a gigabyte to download, which might be two minutes on fast fibre or twenty on a slow line. The *work* is quick; the waiting is just your download. So no false "ten minutes" promise here, it depends on your connection.
 
 Most people think this needs a special setup. It does not. Let's just do it, and you can feel the "wow" for yourself.
 
 ## What you need
 
-- A normal laptop or desktop (Mac, Windows, or Linux).
-- About 3GB of free disk space for the little model we'll download.
+- A laptop or desktop with one of these: Windows 10 (22H2) or newer, macOS 14 Sonoma or newer, or Linux.
+- About 6GB of free disk space. The model is 1.3GB; on Windows the program itself needs around 4GB.
 - A few minutes of setup, plus the download (which depends on your internet speed).
 
 You do **not** need a fancy graphics card. We are using a tiny model on purpose, and it runs happily on ordinary machines. (More on why in [do you even need a GPU]({{< relref "do-you-need-a-gpu" >}}).)
@@ -24,26 +24,45 @@ You do **not** need a fancy graphics card. We are using a tiny model on purpose,
 
 Ollama is a free program that makes running local models as simple as one command.
 
-- **Mac or Windows:** go to [ollama.com/download](https://ollama.com/download) and install it like any other app.
-- **Linux:** open a terminal and run:
+Follow the part for your computer. After this step, the commands are the same on all of them.
+
+### Windows
+
+1. Go to [ollama.com/download](https://ollama.com/download), download the Windows installer and open it. You don't need to be an administrator.
+2. When it finishes, Ollama runs quietly in the background.
+3. Open a terminal, which is just a window you type commands into: press the Start key, type `powershell`, and press Enter.
+
+### Mac
+
+1. Go to [ollama.com/download](https://ollama.com/download), download the Mac version and open it.
+2. Drag Ollama into your Applications folder, then open it from there. If it asks permission to add the `ollama` command, say yes; that is what makes the next steps work.
+3. Open a terminal, which is just a window you type commands into: press Command and Space, type `terminal`, and press Enter.
+
+### Linux
+
+Open a terminal and run this. It will probably ask for your password, because it installs a program for the whole system:
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-**Check it worked.** In a terminal, type:
+### Check it worked
+
+In that terminal, on any of the three, type this and press Enter:
 
 ```bash
 ollama --version
 ```
 
-You should see something like:
+You should see something like this, probably with a different number:
 
 ```
-ollama version is 0.6.2
+ollama version is 0.40.21
 ```
 
-If you see a version number, you are ready. That is the check.
+If you see a version number, you are ready.
+
+If the Ollama app opens a chat window or suggests signing in, you can ignore both. The sign-in is for models that run on Ollama's servers, and we are running one on yours.
 
 ## Step 2 - Run your first model
 
@@ -108,8 +127,10 @@ Next time, `ollama run llama3.2:1b` starts instantly - no download, no internet 
 
 A few things that trip people up, and what each one actually means:
 
-- **`command not found: ollama`** - the install did not finish, or the terminal needs reopening. Close it, open a fresh one, and try again. On Mac or Windows, make sure the Ollama app is actually open.
-- **`Error: could not connect to ollama` (or "connection refused")** - the Ollama program is not running in the background. On Mac/Windows, open the Ollama app. On Linux, run `ollama serve` in another terminal.
+- **`command not found`, or on Windows `'ollama' is not recognized`** - the terminal can't find Ollama. Close the terminal, open a fresh one, and try again. If it still fails, the install did not finish, so run it again. On a Mac, open the Ollama app once first.
+- **`Error: could not connect to ollama server`** - Ollama is installed but not running. On Windows, open Ollama from the Start menu. On a Mac, open it from Applications. On Linux, run `sudo systemctl start ollama`, or `ollama serve` in a second terminal if that does not work.
+- **The Linux install stops and mentions `zstd`** - it needs a small unpacking tool first. On Ubuntu or Debian, run `sudo apt-get install zstd`, then the install command again.
+- **Odd little squares in the progress bar on Windows 10** - an older terminal font. It looks wrong but the download is fine.
 - **The download is crawling** - that is your internet, not a fault. A model is a big file. Leave it running; if the connection drops, it picks up where it left off.
 - **It runs, but painfully slowly, or the machine freezes** - the model is too big for your memory. Stop it (`/bye`) and use a smaller one. `llama3.2:1b` is about as light as it gets.
 
