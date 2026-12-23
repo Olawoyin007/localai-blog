@@ -1,0 +1,23 @@
+{{/* Pause: every note in full on one page, with a short list at the top to jump to each. Each note keeps its own page too, so old
+     links still work. Headings inside a note drop one level, to sit under its title. */}}
+{{ define "main" }}
+<section class="hero">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</section>
+
+<nav class="note-nav" aria-label="Notes on this page">
+  <ul>
+    {{ range .Pages }}<li><a href="#{{ .File.ContentBaseName }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+</nav>
+
+{{ range .Pages }}
+<article class="post note" id="{{ .File.ContentBaseName }}">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <div class="meta">{{ partial "authorship.html" . }}</div>
+  {{ .Content | replaceRE `<(/?)h2` `<${1}h3` | safeHTML }}
+</article>
+{{ end }}
+{{ end }}

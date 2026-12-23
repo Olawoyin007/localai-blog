@@ -102,23 +102,13 @@ a { color: var(--link); }
   color: var(--faint);
 }
 
-/* Per-post provenance line - a light food-label footnote */
-.post-disclaimer {
-  font-family: var(--mono);
-  margin-top: 2.5rem;
-  font-size: 0.76rem;
-  color: var(--faint);
-}
-/* The quiet foot of a post: next-post pointer, faint date, then the receipt. */
+/* The quiet foot of a post: next-post pointer, then a faint date. */
 .post-foot { margin-top: 2.5rem; }
 .post-foot .post-next { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
 .post-foot .post-date { display: block; font-family: var(--mono); font-size: 0.76rem; color: var(--faint); }
-.post-foot .post-disclaimer { margin-top: 0.5rem; }
 
 /* Organic posts get a kinder, dark olive-green wash over the whole page. */
 .body--organic { background: #1a1f0e; }
-/* ...and sit closer together, no gap between paragraphs - a hand-written feel. */
-.body--organic .post p { margin: 0; }
 
 /* Post list */
 .post-list { margin-top: 1rem; }
@@ -134,6 +124,32 @@ a { color: var(--link); }
   margin: 0 0 0.5rem;
 }
 .post-card a:hover h2 { color: var(--link); }
+
+.post-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.55; margin: 0 0 0.5rem; }
+
+/* Homepage - two quiet boxes, one under the other */
+.boxes { display: grid; gap: 1.25rem; }
+.box { border: 1px solid var(--line); border-radius: 6px; padding: 1.3rem 1.4rem; }
+.box h2 { font-family: var(--mono); font-size: 1.1rem; margin: 0 0 0.4rem; color: var(--accent-ink); }
+.box-post { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--line-soft); color: var(--text); text-decoration: none; }
+.box-post h3 { font-size: 1rem; line-height: 1.4; margin: 0 0 0.25rem; }
+.box-post:hover h3 { color: var(--link); }
+.box-post p { color: var(--muted); font-size: 0.86rem; line-height: 1.5; margin: 0; }
+.box-more { display: inline-block; margin-top: 1rem; font-family: var(--mono); font-size: 0.82rem; text-decoration: none; }
+
+/* Pause - a jump list, then whole notes, one under another */
+.note-nav { margin-bottom: 2.5rem; font-family: var(--mono); font-size: 0.9rem; }
+.note-nav ul { margin: 0; padding-left: 1.2rem; }
+.note-nav li { margin: 0.5rem 0; }
+.note-nav li::marker { color: var(--faint); }
+.note-nav a { text-decoration: none; }
+.note-nav a:hover { text-decoration: underline; }
+.note { border-top: 1px solid var(--line); margin: 0; padding: 2rem 0 1.5rem; }
+.post.note h2 { margin: 0 0 0.5rem; }
+.note h2 a { color: var(--text); text-decoration: none; }
+.note h2 a:hover { color: var(--link); }
+.post.note .meta { margin-bottom: 1rem; }
+.note h3 { font-family: var(--mono); font-size: 1.05rem; margin-top: 1.8rem; }
 
 /* Topic tag above a title (Memory, Speed, ...) - square corners, so it never reads as the authorship pill */
 .topic {

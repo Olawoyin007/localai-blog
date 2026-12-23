@@ -45,7 +45,7 @@ model_list:
       api_base: http://localhost:8000/v1
 ```
 
-That is the trick in full. Add a line, and a new model appears to every tool at once. Move a model to a different engine, and you change one `api_base` here - not a setting in every app.
+Add a line, and a new model appears to every tool at once. Move a model to a different engine, and you change one `api_base` here - not a setting in every app.
 
 ## Why it is worth it
 
@@ -53,16 +53,12 @@ That is the trick in full. Add a line, and a new model appears to every tool at 
 - **You swap backends without touching clients.** Change the config, not the code.
 - **One place to secure.** A single door is a single lock, instead of a dozen open ports for a dozen tools to find.
 
-## The honest gotcha
+## The gotcha
 
 A gateway's model list is a *claim*, not a fact. Mine once advertised nine models that had been deleted (every call to them failed), while five models I was actually running were missing from the list entirely. The gateway will happily promise a model that is not there.
 
-Two things follow from that. First, after any change, check the list against what is truly running. Second - and this is the tie to how I serve big models - if a backend only runs *one* model at a time (as vLLM does on my box), then only that one answers. The others in the list return "not found" until you switch to them. The door is real; what is behind it still has to actually be home.
+Two things follow from that. First, after any change, check the list against what is truly running. Second - and this is the tie to how I serve big models - if a backend only runs *one* model at a time (as vLLM does on my box), then only that one answers. The others in the list return "not found" until you switch to them.
 
-You do not need my number of models to want this. The moment you have *two* ways of running models - say Ollama plus one cloud key - a gateway earns its place:
-
-- **Point every tool at one address.** Set it once, forget where models live.
-- **Mix local and cloud behind the same door.** A private local model and a cloud one can sit side by side, chosen by name.
-- **Remember the list is a promise, not a guarantee.** Reconcile it with reality whenever you change something.
+You do not need my number of models to want this. The moment you have *two* ways of running models - say Ollama plus one cloud key - a gateway earns its place.
 
 It is the quietest piece of my stack, and the one that makes all the others feel like a single tidy thing instead of a pile of ports.

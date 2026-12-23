@@ -42,6 +42,6 @@ enableRobotsTXT = true
 [outputs]
   home = ['html', 'rss', 'json']
 
-# Show 4 posts per page; older posts spill onto /page/2/, /page/3/, ...
+# Posts per section page; the rest spill onto /page/2/, ... Set so all of Intro fits on one page.
 [pagination]
-  pagerSize = 6
+  pagerSize = 12

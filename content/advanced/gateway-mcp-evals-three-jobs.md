@@ -15,13 +15,11 @@ Here they are, plainly:
 - **MCP** decides *what tools that model can reach.*
 - **Evals** tell you *whether the answer was any good.*
 
-Same neighborhood. Three different jobs. Let me take them one at a time.
-
 ## Which model answers - the gateway
 
 This is the switchboard. You have a few models around - one in Ollama, maybe one in vLLM, perhaps a cloud key you keep for the hard stuff. A gateway like [LiteLLM]({{< relref "one-door-to-all-your-models" >}}) puts one address in front of all of them, so a request can go to whichever model you name.
 
-That's the whole job. Routing. The gateway does not make the model smarter, and it does not hand it any new abilities. It picks the phone that rings. If you send a coding question to a tiny chat model, the gateway did its job perfectly and the answer is still going to be weak. Wrong model, right routing.
+Routing is the whole job. The gateway does not make the model smarter, and it does not hand it any new abilities. It picks the phone that rings. If you send a coding question to a tiny chat model, the gateway did its job perfectly and the answer is still going to be weak. Wrong model, right routing.
 
 So when people say "I set up LiteLLM," what they've actually built is the part that chooses *who* answers. Useful, and only that.
 
@@ -31,11 +29,11 @@ A model on its own can only talk. It can't read your files, search the web, or c
 
 Think of the model as a clever person locked in a room with no phone and no windows. MCP is the set of doors you choose to unlock. One door lets it read a folder. Another lets it run a search. You decide which doors exist.
 
-Here's where the mix-up bites. Adding tools through MCP does nothing about which model is behind the door, and it says nothing about answer quality. A weak model with ten tools is a weak model that can now reach ten things and still reason badly about all of them. Tools widen what the model can *touch*; they don't raise its judgement.
+Adding tools through MCP does nothing about which model is behind the door, and it says nothing about answer quality. A weak model with ten tools is a weak model that can now reach ten things and still reason badly about all of them. Tools widen what the model can *touch*; they don't raise its judgement.
 
 ## Was the answer any good - evals
 
-The first two are about wiring. This one is about the truth. An eval is just a way of checking answers against something you trust - a set of questions with known-good answers, or a second model acting as a judge, or your own eyes on a fixed list of hard cases.
+The first two are about wiring, and this one is about whether the result is true. An eval is just a way of checking answers against something you trust - a set of questions with known-good answers, or a second model acting as a judge, or your own eyes on a fixed list of hard cases.
 
 Without evals you're flying on vibes. You change the model, or add a tool, or tweak a prompt, and you *feel* like it got better. Evals turn that feeling into a number you can compare. Did the new setup answer 8 out of 10 of your real questions correctly, or 5? Before and after, same questions.
 

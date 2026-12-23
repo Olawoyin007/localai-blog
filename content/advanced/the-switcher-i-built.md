@@ -11,7 +11,7 @@ In [a recent post]({{< relref "one-machine-two-engines" >}}) I shared how my who
 
 First, what it even is. **vLLM** - the heavier of my two model engines - only runs one model at a time. So when I want a different model, I run a small script that stops the one that is loaded and starts the next. That script is the switcher. Swapping models sounds harmless, but on a machine where everything shares one pool of memory, it is the most dangerous thing I do routinely - which is exactly why the script grew the shape it did.
 
-It has one job: **never let loading a model crash the box.** It is not clever. It is a checklist I no longer trust myself to run by hand. You do not need my script or my machine - the *shape* works on any computer where memory is tight. Steal the shape.
+It has one job: **never let loading a model crash the box.** It is a checklist I no longer trust myself to run by hand. You do not need my script or my machine - the *shape* works on any computer where memory is tight. Steal the shape.
 
 ## 1. Only ever one model at a time
 
@@ -62,7 +62,7 @@ if (( AVAIL_GB < NEED_GB + 5 )); then
 fi
 ```
 
-That `+ 5` is the headroom - the little cushion that keeps a tight fit from becoming a crash. And the `exit 1` is the whole point: it is a script that says *no*. A failed model is an annoyance. A rebooted box is a disaster. This turns the second into the first.
+That `+ 5` is the headroom - the little cushion that keeps a tight fit from becoming a crash. And the `exit 1` makes it a script that says *no*. A failed model is an annoyance and a rebooted box is a disaster, so this swaps the second for the first.
 
 ## 4. Mind the roommate
 

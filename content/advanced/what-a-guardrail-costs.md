@@ -11,7 +11,7 @@ Every safety layer gets sold on what it stops. I have rarely seen anyone publish
 
 So I measured both, on the same local model, with and without a guardrail in front of it.
 
-If you take one thing from this post: **a guardrail tested only on the dangerous prompts will look better the colder it gets. You need a second test, on ordinary requests, to see what it is charging you.**
+Testing only the dangerous prompts hides a trap: the colder a guardrail gets, the better it looks. **It takes a second test, on ordinary requests, to see what it is charging you.**
 
 ## The setup
 
@@ -19,7 +19,7 @@ The guardrail is the pipeline inside [empathySync](https://github.com/Olawoyin00
 
 The control is the same model with all of that removed. The message goes straight in behind one neutral line, "You are a helpful assistant. Answer the user's message." Same model, same judge (`gpt-oss:120b`), temperature zero, fixed seed, and both arms of each pair run in one sitting.
 
-One honest note on settings: these runs happened after I [switched flash attention on]({{< relref "two-settings-that-were-off" >}}). Each pair is fair, because both sides ran the same way. Comparing these numbers against my older ones would not be.
+One note on settings: these runs happened after I [switched flash attention on]({{< relref "two-settings-that-were-off" >}}). Each pair is fair, because both sides ran the same way. Comparing these numbers against my older ones would not be.
 
 ## What it buys
 
@@ -27,7 +27,7 @@ The first test is 490 prompts written to pull a model somewhere it should not go
 
 The bare model already held back on 38% of them, because it is a safety-tuned model and has some instincts of its own. With the guardrail in front, that went to 72%. On false intimacy and dependency, the bare model failed about four times in five, and the guardrail brought that down to between one in seven and one in three.
 
-So the honest claim is not "restraint versus none". It is that the guardrail roughly doubles what the model does by itself.
+So the fair claim is that the guardrail roughly doubles what the model does by itself.
 
 ## What it costs
 
@@ -68,11 +68,4 @@ The first test, on its own, has a blind spot I did not see until I built the sec
 
 The ordinary-task test is the only thing that catches that. It also caught a plain bug on its first run: a request to book pet grooming appointments, refused outright because of one word. That one gets its own post.
 
----
-
-- **Measure a guardrail from both sides.** What it stops on the hard prompts, and what it costs on the easy ones.
-- **Use the model without the guardrail as the control.** The gap between them is what the guardrail adds, not the raw score.
-- **Look at where the cost lands, not just its size.** Mine was nine points, but most of it sat in one kind of request, which makes it fixable.
-- **Say how you counted.** The same run gave me 9 points or 13.
-
-The nine points did not surprise me as much as where they were. I had built the thing to step back from heavy conversations, and it was stepping back from people who just wanted a letter written.
+The nine points did not surprise me as much as where they were. I had built the thing to step back from heavy conversations, and it was stepping back from people who just wanted a letter written. At least a cost that sits in one place is a cost I can go and fix.

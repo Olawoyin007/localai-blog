@@ -7,9 +7,9 @@ weight = 4
 authorship = "human-ai"
 +++
 
-For a long time I assumed a bigger model would be a slower model. It is the obvious guess, and on my machine it is wrong. My 122-billion model answers faster than my 27-billion one, reliably, on the same box, at the same moment. That is not a misconfiguration. It is arithmetic, and once I understood the arithmetic every speed surprise on this machine stopped being a surprise.
+For a long time I assumed a bigger model would be a slower model. It is the obvious guess, and on my machine it is wrong. My 122-billion model answers faster than my 27-billion one, reliably, on the same box, at the same moment. Nothing is misconfigured. The reason is arithmetic, and once I understood it, the speeds on this machine stopped surprising me.
 
-If you take one thing from this post: **parameter count does not set speed. Bytes read per token does.**
+Parameter count does not set speed. **Bytes read per token does.**
 
 ## The rule
 
@@ -25,7 +25,7 @@ My box reads memory at 273 GB/s. That figure is fixed in the hardware and nothin
 
 ## Why big can beat small
 
-Here is the part that breaks the intuition. A **dense** model reads every single weight it has, for every token. A **mixture-of-experts** model holds a lot of weights but only reads the few it picks each time.
+A **dense** model reads every single weight it has, for every token. A **mixture-of-experts** model holds a lot of weights but only reads the few it picks each time.
 
 So the size on disk tells you what has to *fit*. It does not tell you what has to be *read*. Those are different questions, and only the second one sets speed. (What has to fit is its own trap, and mostly [not the weights]({{< relref "what-a-model-costs" >}}).)
 
@@ -60,7 +60,7 @@ What convinced me was the repeatability. Three runs back to back:
 300 tok / 38.3s = 7.8 tok/s
 ```
 
-When a number repeats to the decimal place like that, you are not looking at a tuning problem. You are looking at a physical limit.
+When a number repeats to the decimal place like that, you have reached a physical limit, and no setting will move it.
 
 ## What this did to the word "flagship"
 
@@ -78,7 +78,7 @@ So I went looking at what the newest large models actually weigh:
 | `Qwen3-Next-80B-A3B` | 49 GB | yes |
 | `Qwen3.6-35B-A3B` | 25 GB | yes |
 
-Every newest-generation large model lands between 150 and 200GB. They do not load slowly. They do not load at all.
+Every newest-generation large model lands between 150 and 200GB. On this box they do not load at all.
 
 And then the find that changed how I pick: `Qwen3-Next-80B-A3B` runs at **33.3 tok/s** while holding 80 billion parameters of knowledge. My actual flagship, the 122B, manages 13 to 25. The smaller one is faster *and* it holds 74GB instead of 89.
 
@@ -98,7 +98,7 @@ For mixture-of-experts models I tried the obvious extension: take the file size 
 
 It measured 33.3. Off by four and a half times.
 
-The reason is worth knowing, because it is the thing the marketing number hides. Only the *expert* layers are sparse. Attention, embeddings, normalisation and some generation-specific layers are read every single token no matter which experts get picked. So the real figure is the shared layers plus the chosen experts, which is a great deal more than the active-parameter count suggests.
+The marketing number hides the reason: only the *expert* layers are sparse. Attention, embeddings, normalisation and some generation-specific layers are read every single token no matter which experts get picked. So the real figure is the shared layers plus the chosen experts, which is a great deal more than the active-parameter count suggests.
 
 Across the three I have measured, the honest range is the file size times somewhere between 0.2 and 0.35. That is wide enough that I would not promise anyone a number from it. For mixture-of-experts models, predict a range and then measure.
 
@@ -117,16 +117,8 @@ The reasoning setting changes **how many tokens get written. It never changes ho
 
 It still matters here, but for a different reason. At 7.8 tok/s, every hundred tokens of thinking is thirteen seconds of watching nothing happen. A maximum reasoning default on "rename this variable" is painful on slow hardware in a way it would never be on a fast card.
 
----
-
-You do not need a 122-billion model, or this box, for any of this to apply. The arithmetic is the same on a laptop, and so are the lessons:
-
-- **Find your machine's memory bandwidth.** It is the ceiling on everything, and it is fixed.
-- **Ask what gets read, not what gets stored.** A sparse large model can beat a dense small one.
-- **For dense models, predict before you download.** Bandwidth divided by file size, times about 0.83.
-- **For sparse models, predict a range and then measure.** The active-parameter number will lie to you.
-- **If a result repeats to the decimal, stop tuning.** That is the hardware talking.
+You do not need a 122-billion model, or this box, for any of this to apply. Find your own machine's memory bandwidth, divide it by the file size, take about 83% of that, and you know roughly how fast a dense model will run before you download it.
 
 There is a second half to this, because storing a model in fewer bits means reading fewer bytes, which makes [quantization a speed setting]({{< relref "fewer-bits-is-faster" >}}) and not only a way to fit.
 
-I spent real hours looking for a setting that would speed up that 27B. There was never one to find. The honest version of fast, on a machine like this, is choosing a model that reads less.
+I spent real hours looking for a setting that would speed up that 27B. There was never one to find. On a machine like this, going faster means choosing a model that reads less.

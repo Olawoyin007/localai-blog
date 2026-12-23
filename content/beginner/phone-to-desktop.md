@@ -1,16 +1,14 @@
 +++
 title = "From a phone to a desktop: what changes, and what doesn't"
 date = 2026-11-04
-weight = 7
+weight = 6
 description = "The same question at every size - will it fit? - and why the answer gets more expensive to get wrong as the machine gets bigger."
 authorship = "human-ai"
 +++
 
 There is a gap on this site. One part of it shows you how to [run a model on your phone]({{< relref "run-a-model-on-your-phone" >}}) in a few taps. Another part is me rationing 119 gigabytes across four models at two in the morning. Nothing explains how you get from one to the other.
 
-This is that piece.
-
-If you take one thing from this post: **the question is the same at every size. Will it fit? What changes is what happens when the answer is no.**
+This is that piece. The question turns out to be the same at every size: will it fit? **What changes is what happens when the answer is no.**
 
 ## The question
 
@@ -38,7 +36,7 @@ Read those four again and watch the consequence of being wrong.
 
 On a phone, an app closes. On a laptop, things get slow. On a graphics card, you get a polite error. On unified memory, the computer falls over.
 
-**The failure gets more expensive as the machine gets bigger.** That is backwards from what you would guess, and it is the honest reason the deeper posts on this site are so preoccupied with memory. It is not enthusiasm for numbers. It is that on a big shared-memory machine, getting the numbers wrong is not a model problem any more. It is a machine problem.
+**The failure gets more expensive as the machine gets bigger.** That is backwards from what you would guess, and it is why the deeper posts on this site are so preoccupied with memory. On a big shared-memory machine, getting the numbers wrong takes everything else down too.
 
 ## Which numbers start to matter, and when
 
@@ -54,11 +52,6 @@ On unified memory, you need all of that plus something nobody warns you about: [
 
 Each step up adds one thing to check. None of the earlier things stop being true.
 
----
-
-- **Start where you are.** A phone running a 1-billion model is doing the real thing, not a toy version of it.
-- **Learn the one piece of arithmetic.** Billions times roughly half a gigabyte, for the weights. It travels all the way up, and it is always a floor rather than the full bill.
-- **Find out whether your machine has one pool of memory or two.** It changes everything else.
-- **Expect the failures to get more expensive as the machine gets bigger**, not less.
+So start where you are, because a phone running a 1-billion model is doing the real thing. And before you move up to something bigger, find out whether that machine has one pool of memory or two.
 
 If you want the full version of the question, [the four gates]({{< relref "the-four-gates" >}}) walks through every way a model can refuse to run, in the order you hit them. This post is the short route. That one is the map.

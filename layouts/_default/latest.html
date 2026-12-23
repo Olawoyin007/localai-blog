@@ -8,11 +8,11 @@
   {{ $posts := where .Site.RegularPages "Type" "in" (slice "beginner" "advanced" "wellbeing") }}
   {{ range $posts.ByLastmod.Reverse }}
   <article class="post-card">
-    {{ partial "topic.html" . }}
     <a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2></a>
+    {{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
     <div class="meta">
       <span class="section">{{ .CurrentSection.Title }}</span>
-      {{ partial "authorship.html" . }}
+      {{ if eq .Params.authorship "organic" }}{{ partial "authorship.html" . }}{{ end }}
       <span>{{ partial "dates.html" . }}</span>
     </div>
   </article>

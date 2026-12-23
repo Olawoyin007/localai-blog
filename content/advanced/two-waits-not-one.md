@@ -9,9 +9,7 @@ authorship = "human-ai"
 
 Every local model makes you wait twice. There is the pause after you press enter, when nothing happens. Then there is the typing, when the answer arrives a word at a time.
 
-I always thought of that as one number: the model is fast, or it is slow. When I measured the two halves separately, they turned out to be separate jobs that the machine does in different ways, and they need different fixes.
-
-If you take one thing from this post: **the pause is the model reading, the typing is the model writing, and a long document hits the reading hardest.**
+I always thought of that as one number: the model is fast, or it is slow. When I measured the two halves separately, they turned out to be separate jobs that the machine does in different ways, and they need different fixes. **The pause is the model reading and the typing is the model writing**, and a long document hits the reading hardest.
 
 ## The two jobs
 

@@ -11,7 +11,7 @@ A 4.4GB model took my machine down. It asked for 21GB.
 
 The weights were never the problem. I had been choosing models by file size for months, which turns out to be choosing by the smaller of the two numbers that matter.
 
-If you take one thing from this post: **a model's memory cost is mostly its context window. Check that before you check its size.**
+**A model's memory cost is mostly its context window**, so check that before you check its size.
 
 ## The log line that explained it
 
@@ -93,14 +93,6 @@ I have not confirmed that from the source. The cost of being wrong is one wasted
 
 **Truncation is silent.** Cap too low and nobody gets an error. They get an answer about the part that fitted, which is a far worse failure than a crash, because nothing tells you it happened.
 
----
-
-The arithmetic is the same on any machine, and smaller machines feel it sooner:
-
-- **Read a model's declared context before you download it.** It is the number that sets the bill.
-- **Do not assume the smaller file is the cheaper model.** Often it is not.
-- **Get from "whatever it declared" to something sensible, then stop squeezing.** The first cut is worth gigabytes, the second is worth nothing.
-- **Match the context across everything using the same model**, or pay for the weights twice.
-- **Set a cap below a real prompt and you get silence, not an error.**
+The arithmetic is the same on any machine, and smaller machines feel it sooner. Read a model's declared context before you download it, bring it down to something sensible, and then stop squeezing.
 
 I spent months comparing file sizes, because file size is the number everyone puts in the model's name. The number that actually took my machine down was never printed there at all.

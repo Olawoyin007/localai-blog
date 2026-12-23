@@ -1,7 +1,7 @@
 +++
 title = "Do you even need a GPU to start?"
 date = 2026-07-19
-weight = 7
+weight = 2
 description = "No. The real limit is memory, not the graphics card, and the laptop or phone you already own has enough to run a small model today."
 authorship = "human-ai"
 +++
@@ -17,7 +17,7 @@ A model has to fit in memory to run. That is the real limit, not whether you own
 - On a laptop or phone, "memory" means your **RAM** - the same number you already know (8GB, 16GB, and so on).
 - A graphics card (a **GPU**) has its own separate memory (**VRAM**), and it is *faster* at this work. But it is a nice-to-have, not a need-to-have.
 
-So the honest rule is: **more memory lets you run a bigger, smarter model. A GPU makes whatever you run go faster.** Neither one is a gate to starting.
+So the rule is: **more memory lets you run a bigger, smarter model. A GPU makes whatever you run go faster.** Neither one is a gate to starting.
 
 ## What to expect on what you have
 
@@ -31,4 +31,4 @@ So the honest rule is: **more memory lets you run a bigger, smarter model. A GPU
 
 ## So where do you actually start?
 
-On whatever is in front of you. Pick a small model, run it, and see it answer. The point of the first step is not power - it is proving to yourself that this runs on *your* machine, no permission required. The faster hardware can come later, if you ever even want it.
+On whatever is in front of you. Pick a small model, run it, and see it answer. The first step is about proving to yourself that this runs on *your* machine, no permission required. The faster hardware can come later, if you ever even want it.

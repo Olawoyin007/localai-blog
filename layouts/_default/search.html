@@ -32,7 +32,7 @@ function run() {
     return;
   }
   out.innerHTML = hits.map(p => {
-    const pill = p.authorship
+    const pill = p.authorship === 'organic'
       ? '<span class="pill pill--' + p.authorship + '">' + (LABELS[p.authorship] || esc(p.authorship)) + '</span>'
       : '';
     return '<article class="post-card"><a href="' + p.url + '"><h2>' + esc(p.title) + '</h2></a>' +

@@ -1,7 +1,7 @@
 +++
 title = "What your model doesn't know, and how to catch it"
 date = 2026-12-19
-weight = 34
+weight = 9
 description = "On 19 December 2026 a model told me the 2026 World Cup had not been played yet. It was not lying; it simply stopped reading in January 2025. Here is how to spot the gaps."
 authorship = "human-ai"
 +++
@@ -52,7 +52,7 @@ It warned me, which is good. The number was still far out: the machine it was ru
 
 This is the part to watch for. A model writes the most likely-sounding words, and when it is missing a fact, likely-sounding is not the same as true (people call this hallucination).
 
-I asked both models "what is the NVIDIA DGX Spark?" The DGX Spark is the small desktop box I run all these tests on. NVIDIA named it in March 2025, just after Gemma's cutoff.
+I asked both models "what is the NVIDIA DGX Spark?" It is a small desktop box, and I run all these tests on the ASUS version of it. NVIDIA named it in March 2025, just after Gemma's cutoff.
 
 Gemma 4 began honestly: the name "does not correspond to a single, widely publicized, or standard flagship product." Then it kept going for several hundred words, explaining that "DGX Spark" probably means running Apache Spark (a data tool) on an NVIDIA DGX server. It sounds careful and well organised, and it is a guess dressed as an explanation.
 
@@ -84,13 +84,5 @@ ollama run gemma4:e4b "Who won the 2026 FIFA World Cup?"
 ```
 
 Then run it again, and then tell it today's date and ask once more. Your copy may be a newer build than mine, so your words will differ, but the gap will be there.
-
-**If you take one thing from this post:** a model only knows what it read before its cutoff, it cannot look anything up, and when it is missing something it will sometimes fill the gap smoothly. Check the things that matter.
-
-- Every model has a knowledge cutoff. Find it in the model card, not by asking the model.
-- It cannot see a clock. Questions that depend on "now" need you to say when now is.
-- On its own it cannot search the web, so versions, prices and news will be old.
-- Newer, bigger models say "I do not know" more often. Not always.
-- The same question asked twice can give different facts. If it does, check both.
 
 None of this makes a local model less useful. It makes it a well-read friend who has been away for a while: great to talk to, and worth a quick check before you repeat what they told you.

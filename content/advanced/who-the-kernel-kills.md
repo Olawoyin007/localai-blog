@@ -9,7 +9,7 @@ authorship = "human-ai"
 
 My machine ran out of memory three times in one day. Each time, the model that caused it carried on serving, and my login session died. Nothing was misconfigured. That is simply what the defaults do.
 
-If you take one thing from this post: **running out of memory is survivable. The kernel picking the wrong thing to kill is what actually costs you.**
+Running out of memory is survivable. **The kernel picking the wrong thing to kill is what actually costs you.**
 
 ## It did not look like a memory problem
 
@@ -101,14 +101,6 @@ One night is not proof. It is the first evidence pointing the right way.
 
 **From the outside, a dead service and an empty answer are the same error.** The message I saw for "that service was killed" and the message for "it found nothing" were both just a failure in a chat window.
 
----
-
-You do not need a big machine for this to bite. Any Linux box running something memory-hungry has the same defaults:
-
-- **Find out who the kernel would kill first.** Read `/proc/<pid>/oom_score_adj` for the big process and for `systemd --user`.
-- **Make the expensive, restartable thing the first victim.** It is the one that can come back.
-- **Remember that user services die with their manager**, however little memory they use.
-- **Check your guard can actually fire**, rather than trusting that it is installed.
-- **Treat "connection refused" as a possible memory story**, especially hours later.
+You do not need a big machine for this to bite, because any Linux box running something memory-hungry has the same defaults. To see who yours would kill first, read `/proc/<pid>/oom_score_adj` for the big process and for `systemd --user`.
 
 The crashes were never the problem. Memory ran out, which happens. What cost me the morning was that the machine protected the thing that was eating it and threw away the thing I was using it through.

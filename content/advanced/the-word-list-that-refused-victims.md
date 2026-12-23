@@ -13,7 +13,7 @@ Until 22 November, that sentence got a flat refusal from the assistant I build. 
 
 The first sign was smaller and sillier. In the [guardrail test]({{< relref "what-a-guardrail-costs" >}}), a request to book pet grooming appointments came back refused, and I said it would get its own post. The pet groomer turned out to be the least of it.
 
-If you take one thing from this post: **a safety word list that fires on one word cannot tell the person who did the harm from the person it was done to. Ask for more evidence than one word before you refuse.**
+A list that fires on a single word cannot tell the person who did the harm from the person it was done to. The way out was to ask for more evidence than one word before refusing.
 
 ## How the word list decides
 
@@ -106,12 +106,8 @@ Still wrong, and pinned in the test file as known failures, so nobody can forget
 
 The fix for the first one changes how matching works for every topic, crisis included, so it gets its own review rather than riding along with this one.
 
----
+## If you keep a list like this
 
-- **Count your bare words.** Mine were 30 of 257 entries and every false refusal I found.
-- **Read your refusals as if you were the victim.** A word that names a crime is also the word someone uses to report it.
-- **Ask for more than one word before you refuse.** A phrase, or two separate signals, or a word with no innocent use at all.
-- **Check that your safety settings are actually read.** Mine had a list of exceptions that nothing had read since the day it was written.
-- **Keep a test for what must still refuse.** Loosening a filter is only safe if you can see it still catches the real thing.
+Read its refusals as if you were the victim, because a word that names a crime is also the word someone uses to report it. Then check that the code actually reads every part of the list, since mine carried exceptions that did nothing from the day they were written.
 
 I built that list to catch people who mean harm. Some of its words had been there since January, quietly catching the people they had harmed as well, and the only reason I found out was a pet grooming booking.

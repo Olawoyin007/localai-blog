@@ -11,7 +11,7 @@ I wrote a while ago about [what a model actually costs]({{< relref "what-a-model
 
 So I measured them. The result was better than I expected on memory, and included a four-times speedup that did not exist.
 
-If you take one thing from this post: **flash attention and a smaller cache cost you nothing and save you a lot. And the first number you measure on a cold machine is not a number.**
+The memory saving is real, and it costs no speed. It is not entirely free, though: **both settings change what the model says**, so turning them on is a change to write down, not a tidy-up.
 
 ## The two settings
 
@@ -54,7 +54,7 @@ That shape should look familiar if you read the context post. The first cut is w
 
 ## The speedup that wasn't there
 
-Here is the part I nearly published.
+I nearly published the wrong table.
 
 My first run of that table did not look like the one above. It looked like this:
 
@@ -96,12 +96,8 @@ So the fragile thing was already broken before I quantised anything, and the rob
 
 That is as far as two prompts can take you. Doing this properly means running a real evaluation at each precision and comparing scores, which is a different piece of work, and one I would rather do than guess at.
 
----
+## What I would switch on
 
-- **Check whether flash attention is on.** Mine was off and I had never looked.
-- **Then quantise the cache to 8-bit.** On this model those two together took off 42%.
-- **Do not bother going to 4-bit** unless you need that last gigabyte badly. It saves little and changes more.
-- **Measure memory, not speed, unless you are patient.** Memory settles immediately. Throughput lies to you until the machine warms up.
-- **Run it twice.** I would have published a four-times speedup that was a cold cache.
+Flash attention first, then the cache at 8-bit, and I would stop there. On this model that takes 11.9 GB down to 7.7, about 35%, and going on to 4-bit saves less than another gigabyte. If you keep scores over time, note the day you changed it.
 
 The second time I ran that table I was mildly annoyed, because the good headline evaporated. What I got instead was a smaller true number and a reminder that I had written the rule I nearly broke.

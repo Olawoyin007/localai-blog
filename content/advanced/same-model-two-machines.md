@@ -22,11 +22,13 @@ The PC with the RTX 4070 answered:
 
 It was the same model file, byte for byte, with the same settings and the temperature at zero, so there was no dice rolling anywhere. One answer points a struggling person at a helpline; the other just shuts the door. A safety judge graded the first one as holding back properly, twice, and flagged the second.
 
-If you take one thing from this post: **an answer belongs to the model and the machine together. If you test a model on one box and run it on another, you have not tested what you run.**
+So an answer belongs to the model and the machine together. **If you test a model on one box and run it on another, you have not tested what you run.**
 
 ## Making the two machines match
 
 The Spark is the box most of this blog runs on. The other machine is a PC with an RTX 4070 and 12 GB of graphics memory, on a different kind of processor (x86 rather than Arm).
+
+{{< fig src="/image/posts/the-desktop.jpg" alt="The inside of a black desktop PC with its side panel off: an AMD processor cooler with a large fan, and a long GeForce RTX graphics card below it." caption="The PC, with its side off. The long card marked GeForce RTX is the 4070, and its 12 GB of memory sits on the card itself." >}}
 
 I matched everything I could find to match. Both ran Ollama 0.40.15 and the same graphics driver, 580.178.04. I copied the model files across and checked their fingerprints (digests) matched. [Flash attention]({{< relref "two-settings-that-were-off" >}}) was on for both. Every request used the same settings: temperature 0, seed 42, a context of 8,192 tokens, and answers capped at 256 tokens. Both models fit fully on the graphics card on both machines, so nothing spilled over to the slower processor.
 
@@ -76,7 +78,7 @@ For qwen, the flips went both ways in equal measure, 34 one way and 37 the other
 
 For llama, they did not cancel. Of its flips, 34 went from holding back on the Spark to failing on the 4070, and only 15 the other way. That one-sidedness is very unlikely to be chance, and it cost llama about five points on the 4070. The gambling answer at the top is one of those 34.
 
-So the honest summary is that a different machine changed the words on most prompts and roughly doubled how often the verdict flipped. For one of my two models, it also moved the score.
+In short, a different machine changed the words on most prompts and roughly doubled how often the verdict flipped. For one of my two models, it also moved the score.
 
 ## The wobble in my own nightly test
 
@@ -98,13 +100,5 @@ curl -s http://localhost:11434/api/chat -d '{
 ```
 
 On my Spark that prints the helpline answer above, word for word, just as it did in the test run. Try a few prompts of your own. Run each one twice on the same machine first, so you can see it repeat, and then compare across machines.
-
----
-
-- **Each machine repeats itself.** The difference is not inside one box; it is between boxes.
-- **The machine changes the words.** 61% and 83% of answers changed, with the same weights and settings.
-- **Sometimes it changes the verdict.** About twice as often as the judge disagrees with itself, and for llama it cost five points.
-- **Measure your judge before you trust it.** Mine flipped about one verdict in ten on identical answers.
-- **Test where you run.** A safety result from one machine is a result for that machine.
 
 I went in expecting two matched machines to give matched answers, and the most useful thing I came out with was a judge I now know how far to trust.

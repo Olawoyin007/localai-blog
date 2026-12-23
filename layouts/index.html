@@ -1,26 +1,15 @@
-{{/* The homepage: a short intro, then the posts in reading-path order (as many per page as `pagerSize` in hugo.toml), then the pager. */}}
+{{/* The homepage: a short intro, then two boxes. Each box is a hand-picked few, in
+     the order written here; everything else is one click away on the section page. */}}
 {{ define "main" }}
 <section class="hero">
   {{ .Content }}
-  <p class="privacy-note">No trackers, no cookies here.</p>
+  <p class="privacy-note">No trackers, no cookies, no newsletter here.</p>
 </section>
 
-<section class="post-list">
-  {{/* Every post from the three sections, in reading-path order (by weight), split into pages. */}}
-  {{ $posts := where .Site.RegularPages "Type" "in" (slice "beginner" "advanced" "wellbeing") }}
-  {{ $posts = sort $posts "Weight" }}
-  {{ $paginator := .Paginate $posts }}
-  {{ range $paginator.Pages }}
-  <article class="post-card">
-    {{ partial "topic.html" . }}
-    <a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2></a>
-    <div class="meta">
-      <span class="section">{{ .CurrentSection.Title }}</span>
-      {{ partial "authorship.html" . }}
-    </div>
-  </article>
-  {{ end }}
-</section>
-
-{{ partial "pager.html" $paginator }}
+<div class="boxes">
+  {{ partial "box.html" (dict "title" "Beginner" "section" "/beginner" "more" "All Intro posts" "posts" (slice
+    "what-is-a-local-llm" "do-you-need-a-gpu" "run-your-first-model" "run-a-model-on-your-phone")) }}
+  {{ partial "box.html" (dict "title" "Plumbing" "section" "/advanced" "more" "All Plumbing posts" "posts" (slice
+    "setting-up-a-dgx-spark" "what-a-model-costs" "bytes-per-token" "same-model-two-machines")) }}
+</div>
 {{ end }}

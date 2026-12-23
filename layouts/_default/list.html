@@ -1,4 +1,4 @@
-{{/* A section page (Beginner / Advanced / Wellbeing): its intro, then its own posts. */}}
+{{/* A section page (Intro / Plumbing): its intro, then its own posts. Pause has its own, in layouts/wellbeing/. */}}
 {{ define "main" }}
 <section class="hero">
   <h1>{{ .Title }}</h1>
@@ -11,9 +11,9 @@
   <article class="post-card">
     {{ partial "topic.html" . }}
     <a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2></a>
-    <div class="meta">
-      {{ partial "authorship.html" . }}
-    </div>
+    {{/* Lists mark only the Organic posts; every post still carries its label inside. */}}
+    {{ if eq .Params.authorship "organic" }}{{ partial "authorship.html" . }}{{ end }}
+    {{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
   </article>
   {{ end }}
 </section>

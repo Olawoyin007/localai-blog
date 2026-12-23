@@ -1,7 +1,7 @@
 +++
 title = "How to read a model's name, piece by piece"
 date = 2026-12-11
-weight = 33
+weight = 8
 description = "A name like llama3.1:8b-instruct-q4_K_M is not noise. Each piece tells you something, and the short names hide half of it."
 authorship = "human-ai"
 +++
@@ -112,7 +112,7 @@ ollama show llama3.1:8b
 
 Look at two lines: `parameters` tells you the real size, and `quantization` tells you the real shrink level, whatever the name said.
 
-**If you take one thing from this post:** the name is a label, not a promise, and `ollama show` reads the label for you.
+And a short key, for when you have a page of names open in front of you:
 
 - Family and version come first, then a colon, then the tag that picks the exact file.
 - `instruct` (or `it`) is for chatting; `text` is the raw model, and not what you want to start with.

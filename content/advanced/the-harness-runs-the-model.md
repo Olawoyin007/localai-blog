@@ -27,7 +27,7 @@ Picture a brilliant person with no hands and no short-term memory. They can thin
 
 ## Same model, different harness, different tool
 
-This is the part that catches people out. Drop the very same model into two different harnesses and it behaves like two different tools.
+Drop the very same model into two different harnesses and it behaves like two different tools.
 
 A bare chat box gives you a model that can only talk back. Put that identical model inside Claude Code or [Goose]({{< relref "goose-an-honest-local-agent" >}}) and it suddenly reads your files, runs your tests, fixes a bug, and checks its own work. The model didn't get smarter between the two. The harness gave it hands and a loop. So when an "agent" impresses you, or does something daft, a large share of the credit - or the blame - belongs to the harness, not the brain inside it.
 
@@ -37,4 +37,4 @@ When you run a local model, something is always playing this role. Ollama's chat
 
 I wrote before about [three jobs people keep mixing up]({{< relref "gateway-mcp-evals-three-jobs" >}}): the gateway picks which model answers, MCP gives the model tools, and evals tell you whether the answer was any good. The harness is the thing standing in the middle of all three. It calls the gateway to get a model, plugs the MCP tools in, runs the loop, and produces the answers your evals then grade. Those three are the parts. The harness is what holds them and turns the handle.
 
-So here's the honest reframing. The model is the engine; the harness is the whole car around it. An engine on a workbench revs beautifully and goes nowhere. Next time something clever happens and you're about to say "the model did that," remember there was a plain program holding the wheel the whole time.
+The model is the engine; the harness is the whole car around it. An engine on a workbench revs beautifully and goes nowhere. Next time something clever happens and you're about to say "the model did that," remember there was a plain program holding the wheel the whole time.

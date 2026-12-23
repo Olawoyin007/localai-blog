@@ -15,8 +15,6 @@ Moving it taught me more than setting it up did. Here is what I would tell you b
 
 The single best thing I did was refuse to do it from memory. I wrote a runbook first: every step, in order, with a command next to it. Dull, and exactly right. A migration is a sequence of small, boring, correct steps, and the moment you improvise in the middle of one is the moment something important quietly does not come across.
 
-If you take nothing else from this: write the steps down before you touch anything.
-
 ## The order that actually works
 
 Not the order you are excited about. The order things depend on:
@@ -29,7 +27,7 @@ Bring things up in the order they need each other, not the order you miss them. 
 
 ## The thing you cannot re-download
 
-Here is the distinction that reorganised how I think about all of it.
+One distinction reorganised how I think about all of it.
 
 **Models are reproducible.** Delete one, and you can pull it again tomorrow, byte for byte. They are big and annoying to move, but they are never *lost*.
 
@@ -41,7 +39,7 @@ And do not trust a backup you have not checked. Every time I restored a database
 
 At the end, the temptation is to see everything running and call it done. I have learned to spend the extra ten minutes going service by service and actually *using* each one. Ask the model a real question. Open the app and click something. Check the job ran.
 
-A service can start cleanly and still be broken - pointing at the wrong data, missing a setting, quietly answering nonsense. The only honest test is to use it the way you actually use it.
+A service can start cleanly and still be broken - pointing at the wrong data, missing a setting, quietly answering nonsense. The only real test is to use it the way you do every day.
 
 ## Keep your scars written down
 
@@ -49,11 +47,6 @@ My runbook has a section I am oddly proud of: the things that broke *last* time,
 
 That list is worth more than the rest of the runbook combined. Your past self already paid for those lessons. Write them down so you only pay once.
 
-You do not need a rack of services for any of this to matter. Even moving a single local setup to a new laptop, the same shape holds:
+You do not need a rack of services for any of this to matter. Moving a single local setup to a new laptop has the same shape.
 
-- **Write the steps down first.** Improvising mid-move is how things go missing.
-- **Move in dependency order** - foundations, then data, then the things on top.
-- **Back up what you cannot rebuild, and verify it landed.** Models come back; your data does not.
-- **Test by using it, not by watching it start.**
-
-A migration feels frightening because it looks like one huge leap. It is not. It is a list of small correct steps, and the calm comes entirely from having written the list before you needed it.
+A migration feels frightening because it looks like one huge leap. Really it is a list of small correct steps, and the calm comes from having written the list before you needed it.

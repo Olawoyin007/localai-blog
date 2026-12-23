@@ -8,9 +8,9 @@ authorship = "human-ai"
 
 We might not notice it, but algorithms surround us. The recommendations on YouTube, on our social apps, on the news feeds - algorithms, all of them. And most of them are trained for one thing: to keep us on the app as long as possible. User retention, maximum engagement. That's what they're built for.
 
-So here's the situation. Nearly every app in your day is quietly trying to take as much of your time and attention as it can. The question is how to live with that without getting sucked in.
+Nearly every app in your day is quietly trying to take as much of your time and attention as it can. The question is how to live with that without getting sucked in.
 
-If you take one thing from this: you won't out-muscle the algorithm. It's very good at its job, and it will only get better at it. What you *can* do is add a little friction, and shape what it feeds you.
+You won't out-muscle the algorithm. It's very good at its job, and it will only get better at it. What you *can* do is add a little friction, and shape what it feeds you.
 
 ## Add friction
 

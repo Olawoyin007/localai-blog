@@ -34,10 +34,6 @@ For a long time my local AI was powerful but awkward - great if you were happy i
 
 That is the whole sovereign-stack idea finally made comfortable: the AI runs on your own machine, and using it feels as easy as the thing you were trying to replace.
 
-You do not need my hardware to want this. A self-hosted workspace like Odysseus runs on modest machines too, and points at whatever models you have - even a single small one:
-
-- **It gives your local models a proper home** - one calm window instead of a terminal.
-- **It keeps your data yours** - email, notes, chats, all local-first.
-- **It makes the whole thing shareable** - a private AI the rest of your household can actually use.
+You do not need my hardware to want this. A self-hosted workspace like Odysseus runs on modest machines too, and points at whatever models you have, even a single small one.
 
 The plumbing is what makes local AI *possible*. Something like this is what makes it something you will actually reach for.

@@ -7,11 +7,11 @@ weight = 13
 authorship = "human-ai"
 +++
 
-Quantization is almost always explained as a way to make a model fit. Store each weight in fewer bits, the file gets smaller, it squeezes onto your machine. True, and it is only half of what it does.
+Quantization is almost always explained as a way to make a model fit. Store each weight in fewer bits, the file gets smaller, it squeezes onto your machine. That is true, and it is half of what it does.
 
 On a box where [speed is set by how many bytes get read for every token]({{< relref "bytes-per-token" >}}), storing fewer bits means reading fewer bytes. So the thing sold to you as a memory saving is also, quietly, the main speed control you have.
 
-If you take one thing from this post: **on a bandwidth-limited machine, quantization is a speed setting. And the quality it costs you does not land where you would guess.**
+**On a bandwidth-limited machine, quantization is a speed setting.** It costs you some quality too, though not where you would guess.
 
 ## The speed half
 
@@ -30,7 +30,7 @@ Here is the first trap, found while planning rather than after. Naive maths says
 
 The gap is because not every layer gets squeezed. Some stay at higher precision on purpose, because dropping them hurts too much. So you get most of the saving, never all of it, and the shortfall is different for every model.
 
-Which means the honest move is to look at the actual file before promising yourself a speedup. You can read the real size straight off Hugging Face without downloading anything:
+So look at the actual file before promising yourself a speedup. You can read the real size straight off Hugging Face without downloading anything:
 
 ```bash
 curl -s "https://huggingface.co/api/models/<repo>/tree/main" \
@@ -51,18 +51,18 @@ On a machine limited by how fast it reads memory, 21GB beats 23.4GB. The format 
 
 ## The quality half, which surprised me
 
-So quantization is free speed. Obviously it is not, and I wanted to know what it took.
+That speed is not free, and I wanted to know what it took.
 
-The official numbers for that model, full precision against 4-bit:
+These are the official numbers for that model, published rather than measured by me, full precision against 4-bit:
 
 | Benchmark | 16 bits | 4 bits | Change |
 |---|---|---|---|
 | GPQA-Diamond, graduate reasoning | 88.38% | 88.69% | slightly up |
 | AIME 2026, competition maths | 98.67% | 84.00% | down 15 points |
 
-Read that twice. Hard graduate-level reasoning is untouched, and if anything a shade better, which is noise. Competition maths falls off a cliff.
+Hard graduate-level reasoning is untouched, and if anything a shade better, which is noise. Competition maths falls off a cliff.
 
-Both are difficult. Only one breaks.
+Both are difficult, and only one breaks.
 
 {{< fig src="/image/posts/quantization-quality.svg" class="diagram" alt="16-bit against 4-bit on two benchmarks: GPQA-Diamond 88.38 to 88.69, unchanged. AIME 2026 98.67 down to 84.00." caption="Same model, same drop in precision. One benchmark does not notice." >}}
 
@@ -74,19 +74,10 @@ Most tasks can, because the right answer sits in a wide basin. Ask for the capit
 
 A long chain of exact arithmetic is the opposite shape. Step four depends on step three being exactly right. One early rounding error does not get absorbed, it gets carried, and every later step builds on it. There is no basin to fall back into, so a small nudge at the start becomes a wrong answer at the end.
 
-So the thing that predicts whether quantization hurts is not how hard the task is. It is **how many steps depend on the step before.**
-
-> What breaks under quantization is depth of dependency, not difficulty.
+So what predicts whether quantization hurts is **how many steps depend on the step before**, rather than how hard the task is.
 
 In practice that means chat, coding, reading, summarising and retrieval are all fine at 4 bits. You will not notice. Multi-step exact arithmetic is where you will, and if that is your work, pay for the bits.
 
----
+None of this needs my hardware. Wherever memory is the thing holding you back, check the real file size first, then pick the smaller file over the cleverer format.
 
-None of this needs my hardware. Wherever memory is the thing holding you back, the same reasoning applies:
-
-- **Treat quantization as a speed control, not only a way to fit.** Fewer bits read is fewer bytes read.
-- **Check the real file size before you promise yourself a number.** Four bits does not halve anything, and the shortfall varies.
-- **Pick the smaller file over the cleverer format** when bandwidth is your limit.
-- **Judge the quality cost by the shape of your work.** Long dependent chains are the thing at risk, not difficulty.
-
-I went looking for how much quality 4 bits would cost me, expecting a flat tax across everything. It is not a tax. It is a narrow hole, in one specific shape of problem, and most of what I actually do walks straight past it.
+I went looking for how much quality 4 bits would cost me, expecting a flat tax across everything. What I found was a narrow hole, in one specific shape of problem, and most of what I actually do walks straight past it.

@@ -1,12 +1,12 @@
 +++
 title = "Run your first model, step by step"
 date = 2026-07-05
-weight = 15
+weight = 3
 description = "One free program and one command, and a real language model is answering you on your own computer. The only slow part is the download."
 authorship = "human-ai"
 +++
 
-Here is a small promise: on the computer you already own, you will soon be talking to an AI that runs entirely on your own machine. No account. No internet, once it is set up. Nothing you type goes anywhere.
+Here is a small promise: on the computer you already own, you will soon be talking to an AI that runs entirely on your own machine. No account, no internet once it is set up, and nothing you type goes anywhere.
 
 How long it takes is mostly down to one thing: your internet. The setup is a few minutes of clicking. The model itself is about a gigabyte to download, which might be two minutes on fast fibre or twenty on a slow line. The *work* is quick; the waiting is just your download. So no false "ten minutes" promise here, it depends on your connection.
 

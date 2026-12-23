@@ -6,7 +6,7 @@ title = "About Me"
 
 I'm **Femi**. I measure what local AI actually costs, on hardware I own.
 
-I run models on two machines of my own: a GB10 with 128GB of memory shared between the processor and the GPU, and an older x86 desktop with a discrete RTX 4070 in it. Most of what I have learned came out of the gap between those two, and a fair amount of this site is me writing that down: the memory a model takes that its download size never mentioned, the speed a long prompt quietly eats, the answer that changes when a setting does.
+I run models on two machines of my own: an ASUS GX10 (the ASUS version of the DGX Spark) with 128GB of memory shared between the processor and the GPU, and an older x86 desktop with a discrete RTX 4070 in it. Most of what I have learned came out of the gap between those two, and a fair amount of this site is me writing that down: the memory a model takes that its download size never mentioned, the speed a long prompt quietly eats, the answer that changes when a setting does.
 
 Local AI isn't always better than the cloud, and I use both. What I care about is that people have the choice, and more ownership over the technology they use - their data, the models they run, the freedom to experiment without a powerful machine or a cloud account.
 
@@ -34,14 +34,17 @@ Some posts are written by me. Others are made together with AI. I label them so 
 - **Human + AI** - made together.
 
 Since the label only means something if you know what it covers: the experiments, the things
-that broke and the conclusions are always mine, and every number comes from my own machines.
+that broke and the conclusions are always mine, and the measurements come from my own machines.
 Where a post is labelled Human + AI, the AI helped with the work as well as the words, by
-running a measurement I asked for or by turning my notes into something readable. No number
-here comes from anywhere else.
+running a measurement I asked for or by turning my notes into something readable. When I
+quote a number that is not mine, like a maker's own spec, I say so.
 
 I like simple things and useful technology. This site is just a place to share what I learn.
 
 ## Find me
+
+If you spot a mistake, or want to reply to a post, write to me at
+[SimplyLocalAI@gmail.com](mailto:SimplyLocalAI@gmail.com).
 
 [GitHub](https://github.com/Olawoyin007) &middot;
 [LinkedIn](https://www.linkedin.com/in/oluwafemi-olawoyin-73a2a2163/) &middot;

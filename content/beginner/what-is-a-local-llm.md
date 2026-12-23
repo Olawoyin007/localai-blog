@@ -6,11 +6,15 @@ description = "A local AI runs on your own computer instead of someone else's se
 authorship = "human-ai"
 +++
 
-A "local" AI is one that runs on your own computer, not on someone else's servers far away.
+I cut a small AI model off from the internet, completely, and asked it to write a two-sentence note to my neighbour about a ladder. It wrote:
+
+> Just a quick reminder that I still have your ladder. I'll make sure to bring it right back to you on Saturday.
+
+Nothing left my machine, because there was no way out of it. The model was sitting on my own disk (it was `gemma4:e4b`, small enough for most laptops), and that is all a "local" AI is: one that runs on your own computer instead of someone else's servers far away.
 
 That one change carries most of the weight of this whole site. When the model lives on your machine, your words stay in the room, nothing meters you by the message, and it works with no internet at all: on a train, on a plane, in a blackout.
 
-The big cloud AIs are wonderful, and this is not against them. It is simply another option, one where the model runs on your own machine, and you get to see the quiet wonder of it working right there in front of you.
+The big cloud AIs are wonderful, and this is not against them. It is another option, and a good one to have.
 
 ## What "LLM" means
 

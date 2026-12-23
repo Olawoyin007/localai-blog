@@ -11,7 +11,7 @@ My biggest model was capped at 16,384 tokens per conversation. I had set that mo
 
 That belief was wrong, and the thing that corrected it was already printed in the server's own startup log.
 
-If you take one thing from this post: **the two memory settings on an inference server do completely different jobs, and only one of them costs you anything.**
+**The two memory settings on an inference server do completely different jobs, and only one of them costs you anything.**
 
 ## What each one actually does
 
@@ -19,7 +19,7 @@ If you take one thing from this post: **the two memory settings on an inference 
 
 **`--gpu-memory-utilization`** is the fraction of the machine the server claims up front, the moment it starts. That reservation holds the weights plus a shared pool for all the conversations.
 
-Here is the part I had backwards for months. **Raising the conversation cap does not cost more memory.** The footprint is fixed entirely by the second setting. The cap only decides how much of the *existing* pool a single request is allowed to take.
+I had this backwards for months. **Raising the conversation cap does not cost more memory.** The footprint is fixed entirely by the second setting. The cap only decides how much of the *existing* pool a single request is allowed to take.
 
 There is one edge. The server refuses to start if the pool cannot hold even one conversation at the full cap. So the cap is free right up to that point, and then it fails cleanly at startup rather than running out of memory later.
 
@@ -74,13 +74,6 @@ So nudge that one. Leave headroom. The rule I kept for myself: **if it could run
 
 The single line to watch is the concurrency figure in the startup log. Keep it comfortably above the number of conversations you actually have at once, and you are fine.
 
----
-
-None of this is specific to my hardware or my server. Anywhere a program reserves memory up front, the same shape applies:
-
-- **Find out which setting reserves and which setting rations.** They feel similar and behave nothing alike.
-- **Read what the thing prints on startup.** It usually tells you its own limits.
-- **Check your comments against the running process.** Numbers move when you upgrade.
-- **Push the free knob all the way, and nudge the expensive one.**
+None of this is specific to my hardware or my server. Anywhere a program reserves memory up front, find out which setting reserves and which one only rations, because they feel similar and behave nothing alike.
 
 I spent months writing around a limit that was costing me nothing to keep. The information that would have fixed it had been scrolling past every time the server started.

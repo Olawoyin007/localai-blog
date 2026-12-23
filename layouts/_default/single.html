@@ -1,8 +1,7 @@
 {{/* One post: title, the meta row (section . sticker), your words,
-     then a quiet foot: faint date + the "Ingredients" receipt. */}}
+     then a quiet foot: the next post and a faint date. */}}
 {{ define "main" }}
 <article class="post{{ with .Params.authorship }} post--{{ . }}{{ end }}">
-  {{ partial "topic.html" . }}
   <h1>{{ .Title }}</h1>
   {{/* Section chip only for real sections (Intro/Plumbing/Wellbeing); a top-level page
        like About has the site root as its section, which would just echo the title. */}}
@@ -21,7 +20,6 @@
     <nav class="post-next" aria-label="Next post">Next in {{ $.CurrentSection.Title }}: <a href="{{ .RelPermalink }}">{{ .Title }}</a></nav>
     {{ end }}{{ end }}
     {{ if not .Date.IsZero }}<span class="post-date">{{ partial "dates.html" . }}</span>{{ end }}
-    {{ partial "disclaimer.html" . }}
   </div>
 </article>
 {{ end }}
