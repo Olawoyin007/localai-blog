@@ -7,8 +7,8 @@
 </section>
 
 <div class="boxes">
-  {{ partial "box.html" (dict "title" "Beginner" "section" "/beginner" "more" "All Intro posts" "posts" (slice
-    "what-is-a-local-llm" "do-you-need-a-gpu" "run-your-first-model" "run-a-model-on-your-phone")) }}
+  {{ partial "box.html" (dict "title" "Intro" "section" "/beginner" "more" "All Intro posts" "posts" (slice
+    "what-is-a-local-llm" "run-your-first-model")) }}
   {{ partial "box.html" (dict "title" "Plumbing" "section" "/advanced" "more" "All Plumbing posts" "posts" (slice
     "setting-up-a-dgx-spark" "what-a-model-costs" "bytes-per-token" "same-model-two-machines")) }}
 </div>
