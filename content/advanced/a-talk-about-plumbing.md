@@ -7,7 +7,7 @@ description = "A talk at Community Over Code in Glasgow, about running local mod
 authorship = "human-ai"
 +++
 
-In October I stood up at Community Over Code in Glasgow and talked for forty minutes about the subject of this site: running models on your own hardware, and the unglamorous work that keeps them running.
+In October I stood up at Community Over Code in Glasgow and talked for thirty minutes about the subject of this site: running models on your own hardware, and the unglamorous work that keeps them running.
 
 The session was in a track called AI Plumbers, which is a good name and partly why I submitted. The room filled with Apache Airflow contributors and committers, which is to say the people who maintain the thing I was describing. That was not the audience I had pictured.
 
