@@ -4,6 +4,7 @@ date = 2026-07-27
 weight = 20
 description = "You will not out-muscle the algorithm. What you can do is add a little friction, feed it on purpose, and choose calm over the trigger."
 authorship = "human-ai"
+aliases = ["/wellbeing/short-media-content/"]
 +++
 
 We might not notice it, but algorithms surround us. The recommendations on YouTube, on our social apps, on the news feeds - algorithms, all of them. And most of them are trained for one thing: to keep us on the app as long as possible. User retention, maximum engagement. That's what they're built for.
@@ -15,6 +16,8 @@ You won't out-muscle the algorithm. It's very good at its job, and it will only 
 ## Add friction
 
 The first thing I do is set time limits on these apps. Not to quit them, just to put a small speed bump between me and the endless scroll. The algorithm is good enough that a bit of friction is the honest minimum. It won't save you on its own, but it helps.
+
+Some days I still push right past them. That is fine. The point was never to be perfect at it. It is to keep noticing, and keep pushing back, gently.
 
 ## Feed it on purpose
 

@@ -1,7 +1,7 @@
 +++
 title = "What your model doesn't know, and how to catch it"
 date = 2026-12-19
-weight = 9
+weight = 10
 description = "On 19 December 2026 a model told me the 2026 World Cup had not been played yet. It was not lying; it simply stopped reading in January 2025. Here is how to spot the gaps."
 authorship = "human-ai"
 +++
@@ -14,7 +14,7 @@ The final was on 19 July, five months earlier. I asked again, and the second ans
 
 Nothing was broken. The model stopped reading in January 2025, it has no clock, and so as far as it can tell, it is still early 2025. Once you see that, a lot of odd answers start to make sense.
 
-I asked two recent models the same five questions, twice each: `gemma4:e4b` (Google, small enough for most laptops) and `qwen4:35b-a3b` (Alibaba, a much bigger one). Both ran in Ollama 0.40.21 with nothing added: no web search, no tools, just the model.
+I asked two recent models the same five questions, twice each: `gemma4:e4b` (Google, a 9.6GB file, so it needs a laptop with more than 8GB of memory) and `qwen4:35b-a3b` (Alibaba, a much bigger one). Both ran in Ollama 0.40.21 with nothing added: no web search, no tools, just the model.
 
 ## It stopped reading on a certain day
 
@@ -82,6 +82,8 @@ To try it yourself:
 ```
 ollama run gemma4:e4b "Who won the 2026 FIFA World Cup?"
 ```
+
+If your computer has 8GB of memory, use `llama3.2:1b` instead; it is a 1.3GB file and it stopped reading even earlier, in December 2023. It is also harder to help: when I told it the date, it still said the tournament had not taken place.
 
 Then run it again, and then tell it today's date and ask once more. Your copy may be a newer build than mine, so your words will differ, but the gap will be there.
 

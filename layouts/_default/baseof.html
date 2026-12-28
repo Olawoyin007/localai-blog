@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang | default "en" }}">
 <head>{{ partial "head.html" . }}</head>
-<body{{ with .Params.authorship }} class="body--{{ . }}"{{ end }}>
+<body{{ if .IsHome }} class="body--home"{{ else }}{{ with .Params.authorship }} class="body--{{ . }}"{{ end }}{{ end }}>
   {{ partial "header.html" . }}
 
   <main>{{ block "main" . }}{{ end }}</main>
@@ -17,7 +17,7 @@
   <footer class="site-foot">
     <p class="foot-mission">Made to help more people run AI on their own hardware.</p>
     <p class="foot-tally">{{ $org }} Organic &middot; {{ $hai }} Human + AI</p>
-    <p class="foot-by"><a href="/about/">{{ .Site.Params.author | default "..." }}</a> &middot; <a href="/index.xml">RSS</a></p>
+    <p class="foot-by"><a href="mailto:SimplyLocalAI@gmail.com">SimplyLocalAI@gmail.com</a> &middot; <a href="/about/">{{ .Site.Params.author | default "..." }}</a> &middot; <a href="/index.xml">RSS</a></p>
   </footer>
 </body>
 </html>

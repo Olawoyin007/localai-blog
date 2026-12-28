@@ -1,7 +1,7 @@
 +++
 title = "From a phone to a desktop: what changes, and what doesn't"
 date = 2026-11-04
-weight = 6
+weight = 7
 description = "The same question at every size - will it fit? - and why the answer gets more expensive to get wrong as the machine gets bigger."
 authorship = "human-ai"
 +++

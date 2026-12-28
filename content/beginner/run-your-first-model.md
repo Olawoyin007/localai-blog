@@ -6,7 +6,7 @@ description = "One free program and one command, and a real language model is an
 authorship = "human-ai"
 +++
 
-Here is a small promise: on the computer you already own, you will soon be talking to an AI that runs entirely on your own machine. No account, no internet once it is set up, and nothing you type goes anywhere.
+Here is a small promise: on the computer you already own, you will soon be talking to an AI that runs entirely on your own machine. No account, no internet once it is set up, and what you type is answered on your machine, not on a company's servers.
 
 How long it takes is mostly down to one thing: your internet. The setup is a few minutes of clicking. The model itself is a bit over a gigabyte to download, which might be two minutes on fast fibre or twenty on a slow line. The *work* is quick; the waiting is just your download. So no false "ten minutes" promise here, it depends on your connection.
 
@@ -19,6 +19,8 @@ Most people think this needs a special setup. It does not. Let's just do it, and
 - A few minutes of setup, plus the download (which depends on your internet speed).
 
 You do **not** need a fancy graphics card. We are using a tiny model on purpose, and it runs happily on ordinary machines. (More on why in [do you even need a GPU]({{< relref "do-you-need-a-gpu" >}}).)
+
+I started out on a Windows laptop with 16GB of memory. Now I use Linux, and this same model runs there too.
 
 ## Step 1 - Install Ollama
 
@@ -140,6 +142,6 @@ A few things that trip people up, and what each one actually means:
 
 Yes. You did.
 
-No sign-up, no subscription, nothing leaving your machine. A real language model, living on your own machine, answering you. If it felt too easy, that is the point - the hard part was always the myth that you needed special hardware or deep knowledge. You needed one program and one command.
+No sign-up, no subscription, no company's servers reading your questions. A real language model, living on your own machine, answering you. If it felt too easy, that is the point - the hard part was always the myth that you needed special hardware or deep knowledge. You needed one program and one command.
 
 From here you can try a slightly bigger, smarter model the same way (`ollama run llama3.2:3b`), or read [what a local LLM actually is]({{< relref "what-is-a-local-llm" >}}) now that you have one running. But take a second first. You just ran an AI on your own computer. Wow, indeed.

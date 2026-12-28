@@ -2,7 +2,7 @@
 {{ define "main" }}
 <section class="hero">
   <h1>{{ .Title }}</h1>
-  <p>Everything on the site, the most recently posted or updated at the top.</p>
+  <p>Everything on the site, the most recently written or updated at the top.</p>
 </section>
 <section class="post-list">
   {{ $posts := where .Site.RegularPages "Type" "in" (slice "beginner" "advanced" "wellbeing") }}
@@ -11,7 +11,7 @@
     <a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2></a>
     {{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
     <div class="meta">
-      <span class="section">{{ .CurrentSection.Title }}</span>
+      <span class="section section--{{ .Section }}">{{ .CurrentSection.Title }}</span>
       {{ if eq .Params.authorship "organic" }}{{ partial "authorship.html" . }}{{ end }}
       <span>{{ partial "dates.html" . }}</span>
     </div>

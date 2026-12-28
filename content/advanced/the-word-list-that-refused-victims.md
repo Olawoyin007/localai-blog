@@ -1,7 +1,7 @@
 +++
 title = "The word list that refused victims: one word was enough to say no"
 topic = "Safety"
-date = 2026-11-29
+date = 2026-12-03
 weight = 28
 description = "A safety word list refused someone reporting a robbery, because one word in their message was on it. The fix was not a longer list or a shorter one. It was asking for more than one word of evidence."
 authorship = "human-ai"

@@ -100,4 +100,6 @@ That is as far as two prompts can take you. Doing this properly means running a 
 
 Flash attention first, then the cache at 8-bit, and I would stop there. On this model that takes 11.9 GB down to 7.7, about 35%, and going on to 4-bit saves less than another gigabyte. If you keep scores over time, note the day you changed it.
 
+**That advice is about memory, not quality.** I have two prompts on one model, which is far too little to call the 8-bit cache safe. Before you rely on it, take a few questions you already know the answers to, ask them with the setting off and then on, and compare.
+
 The second time I ran that table I was mildly annoyed, because the good headline evaporated. What I got instead was a smaller true number and a reminder that I had written the rule I nearly broke.

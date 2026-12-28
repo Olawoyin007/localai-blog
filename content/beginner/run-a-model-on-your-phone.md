@@ -1,7 +1,7 @@
 +++
 title = "Run a model on your phone"
 date = 2026-06-14
-weight = 4
+weight = 5
 description = "A free app, a small model, and a chat that keeps answering in airplane mode. Proof that the AI is on the phone itself and nowhere else."
 authorship = "human-ai"
 +++
@@ -31,7 +31,7 @@ Install it like any other app.
 
 Open the app and go to its list of models (usually a "Models" or "Hub" screen). You'll see a menu of models you can download.
 
-Pick a **small** one, around 1 to 2 billion (you'll see sizes like **1B** or **2B**). Good first choices are names like **Gemma 3 1B**, **Qwen 3 1.7B**, or **Phi-4 mini**. Tap to download.
+Pick a **small** one, around 1 to 2 billion (you'll see sizes like **1B** or **2B**). Good first choices are **Gemma 3 1B** or **Qwen 3 1.7B**. Tap to download.
 
 This is the only step that needs wifi. It downloads once (a gigabyte or two) and then lives on your phone.
 

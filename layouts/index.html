@@ -3,12 +3,11 @@
 {{ define "main" }}
 <section class="hero">
   {{ .Content }}
-  <p class="privacy-note">No trackers, no cookies, no newsletter here.</p>
 </section>
 
 <div class="boxes">
   {{ partial "box.html" (dict "title" "Intro" "section" "/beginner" "more" "All Intro posts" "posts" (slice
-    "what-is-a-local-llm" "run-your-first-model")) }}
+    "what-is-a-local-llm" "run-your-first-model" "now-what" "what-your-model-doesnt-know")) }}
   {{ partial "box.html" (dict "title" "Plumbing" "section" "/advanced" "more" "All Plumbing posts" "posts" (slice
     "setting-up-a-dgx-spark" "what-a-model-costs" "bytes-per-token" "same-model-two-machines")) }}
 </div>

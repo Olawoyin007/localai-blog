@@ -14,6 +14,7 @@
     {{/* Lists mark only the Organic posts; every post still carries its label inside. */}}
     {{ if eq .Params.authorship "organic" }}{{ partial "authorship.html" . }}{{ end }}
     {{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
+    {{ if not .Date.IsZero }}<span class="post-date">{{ partial "dates.html" . }}</span>{{ end }}
   </article>
   {{ end }}
 </section>

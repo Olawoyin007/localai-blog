@@ -1,7 +1,7 @@
 +++
 title = "How to read a model's name, piece by piece"
 date = 2026-12-11
-weight = 8
+weight = 9
 description = "A name like llama3.1:8b-instruct-q4_K_M is not noise. Each piece tells you something, and the short names hide half of it."
 authorship = "human-ai"
 +++

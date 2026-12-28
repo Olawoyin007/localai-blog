@@ -10,7 +10,7 @@ I cut a small AI model off from the internet, completely, and asked it to write 
 
 > Just a quick reminder that I still have your ladder. I'll make sure to bring it right back to you on Saturday.
 
-Nothing left my machine, because there was no way out of it. The model was sitting on my own disk (it was `gemma4:e4b`, small enough for most laptops), and that is all a "local" AI is: one that runs on your own computer instead of someone else's servers far away.
+Nothing left my machine, because there was no way out of it. The model was sitting on my own disk (it was `gemma4:e4b`, a 9.6GB file, which suits a laptop with 16GB of memory but not one with 8GB), and that is all a "local" AI is: one that runs on your own computer instead of someone else's servers far away.
 
 That one change carries most of the weight of this whole site. When the model lives on your machine, your words stay in the room, nothing meters you by the message, and it works with no internet at all: on a train, on a plane, in a blackout.
 
