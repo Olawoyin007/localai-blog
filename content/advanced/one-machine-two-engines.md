@@ -3,13 +3,13 @@ title = "One machine, two engines, one pool of memory"
 topic = "Memory"
 date = 2026-07-12
 weight = 10
-description = "Ollama grabs memory when it likes; vLLM grabs its whole budget up front. The day they both reached into the same pool, the whole box rebooted."
+description = "Ollama takes memory when it needs it, and vLLM takes its whole share at the start. Here is how I run both on one machine without running out."
 authorship = "human-ai"
 +++
 
-I run two different programs to run models on the same machine: **Ollama** and **vLLM**. They do not know about each other. But they live in the same memory, and that is where the trouble starts.
+I run two different programs to run models on the same machine: **Ollama** and **vLLM**. They do not know about each other. But they live in the same memory, so they can get in each other's way.
 
-This is the story of getting two engines to share one box without knocking it over. If you ever run more than one way of loading models on a single computer, this might save you a bad afternoon.
+This is how I got two engines to share one box. If you ever run more than one way of loading models on a single computer, this might save you a bad afternoon.
 
 ## Why two engines at all
 
@@ -31,17 +31,15 @@ So the whole game is: **do not let the two of them reach into the pot at the sam
 - **Ollama grabs on demand and lets go later.** When you use a model it loads it, holds it for a few minutes in case you come back (a "keep-alive"), then quietly releases it. Polite - but unpredictable. It can show up and grab memory right in the middle of something else.
 - **vLLM grabs everything up front and holds it.** The moment it starts a model, it reserves its *entire* memory budget at once - weights plus room to think - and keeps it for as long as it runs. Predictable, but greedy.
 
-One engine that grabs quietly whenever it likes, next to one that grabs a huge amount all at once. You can probably already see the accident coming.
+One engine that grabs quietly whenever it likes, next to one that grabs a huge amount all at once. Sooner or later they will both want the same memory.
 
-## The day the whole box rebooted
+## When they both asked at once
 
-It came for me. vLLM was starting up my flagship, **Qwen3.5-122B** (a very large model, 122 billion), and reserving its big budget. Ollama was still holding a small model from earlier that I had forgotten about - **Llama 3.1 8B** (8 billion). Two hands in the pot, and together they asked for more memory than existed.
+That happened to me. vLLM was starting up my flagship, **Qwen3.5-122B** (a very large model, 122 billion), and reserving its big budget. Ollama was still holding a small model from earlier that I had forgotten about - **Llama 3.1 8B** (8 billion). Together they asked for more memory than the machine has.
 
-On a shared-memory machine, that does not politely fail the model. It runs the kernel - the core of the operating system - out of memory, and the **whole computer hard-reboots**.
+On a shared-memory machine, that does not only stop the model. The operating system itself runs out of memory, and the **whole computer restarts**.
 
-That turned me careful. Over-fill shared memory and the whole machine pays for it, not only the model.
-
-## The hidden memory eater: how many tokens you allow
+## How many tokens you allow matters too
 
 What surprised me most is that a small model is not as small as you think.
 
@@ -51,9 +49,9 @@ So the number of tokens you allow a model is a memory decision as much as a qual
 
 ## How I keep the peace
 
-I stopped trusting myself to remember. Now, before either engine loads anything heavy, a small script of mine checks three things: how much memory is *really* free right now, whether the other engine is secretly still holding a model, and whether the new model's budget will actually fit with room to spare. If it would tip over the edge, it refuses to load - on purpose.
+I stopped trusting myself to remember. Now, before either engine loads anything heavy, a small script of mine checks three things: how much memory is *really* free right now, whether the other engine is still holding a model, and whether the new model's budget will actually fit with room to spare. If it will not fit, the script refuses to load it.
 
-It is a seatbelt, written the day after the crash. (I take that script apart in [its own post]({{< relref "the-switcher-i-built" >}}).)
+I wrote it the day after the reboot. (I take that script apart in [its own post]({{< relref "the-switcher-i-built" >}}).)
 
 You may never run a 122-billion model, but two engines on any computer share its memory, and a small model with a huge context is not small. Leave some headroom.
 

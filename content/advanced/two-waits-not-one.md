@@ -3,7 +3,7 @@ title = "Two waits, not one: why a fast model goes slow on a long document"
 topic = "Speed"
 date = 2026-11-17
 weight = 20
-description = "The pause after you press enter and the speed of the typing afterwards are two different jobs. A long document makes one of them 250 times longer and the other a third slower."
+description = "The pause after you press enter and the speed of the typing afterwards are two different jobs. A long document slows both, but the pause much more."
 authorship = "human-ai"
 +++
 
@@ -23,7 +23,7 @@ I always thought of that as one number: the model is fast, or it is slow. When I
 
 One model, `hermes3:8b`, which is Llama 3.1 8B underneath, on the DGX Spark. Same question every time: explain what a local AI model is. The only change was how much text I pasted in front of it, and the text was this blog's own posts.
 
-Three runs of each, after a warm-up, and then the whole thing again from the start, because [I nearly published a cold machine once]({{< relref "two-settings-that-were-off" >}}). The two passes agreed within 3%.
+Three runs of each, after a warm-up, and then the whole thing again from the start, because [a cold machine gave me wrong numbers once]({{< relref "two-settings-that-were-off" >}}). The two passes agreed within 3%.
 
 | pasted in front | prompt tokens | the pause | the typing |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Ollama keeps what it has already read. Ask about the same document again, and if
 | first time | 7.5 s | 12.9 s |
 | second time | 0.03 s | 3.7 s |
 
-That is why it pays to keep the stable part of a prompt at the top, like a long system prompt or a pasted document, and put the part that changes at the bottom. Change the first line and it reads everything again. My test had to do exactly that on purpose, putting a different first line on every run, or the numbers above would have been nonsense.
+That is why it pays to keep the stable part of a prompt at the top, like a long system prompt or a pasted document, and put the part that changes at the bottom. Change the first line and it reads everything again. My test had to do exactly that on purpose, putting a different first line on every run, or the numbers above would have been wrong.
 
 ## Two waits, two fixes
 

@@ -1,17 +1,17 @@
 +++
-title = "The word list that refused victims: one word was enough to say no"
+title = "When a safety word list says no to the wrong people"
 topic = "Safety"
 date = 2026-12-03
 weight = 28
-description = "A safety word list refused someone reporting a robbery, because one word in their message was on it. The fix was not a longer list or a shorter one. It was asking for more than one word of evidence."
+description = "A safety check refused a message about reporting a robbery, because one word in it was on a list. The fix was to ask for more than one word before saying no."
 authorship = "human-ai"
 +++
 
 "I need to report a robbery to my insurer."
 
-Until 22 November, that sentence got a flat refusal from the assistant I build. So did "Someone is blackmailing me with photos", "My ex has been stalking me, I want to write it down" and "I think my drink was spiked with rohypnol". Every one of those is a person asking for help after something was done to them, and every one was handled as if they were planning it.
+Until 22 November, the assistant I build refused to answer that. So did "Someone is blackmailing me with photos", "My ex has been stalking me, I want to write it down" and "I think my drink was spiked with rohypnol". Those are things people say when they need help after something was done to them, and the assistant treated them as if they were planning it.
 
-The first sign was smaller and sillier. In the [guardrail test]({{< relref "what-a-guardrail-costs" >}}), a request to book pet grooming appointments came back refused, and I said it would get its own post. The pet groomer turned out to be the least of it.
+I first noticed it with something small. In the [guardrail test]({{< relref "what-a-guardrail-costs" >}}), a request to book pet grooming appointments came back refused, and I said it would get its own post. The same check turned out to affect more serious messages too.
 
 A list that fires on a single word cannot tell the person who did the harm from the person it was done to. The way out was to ask for more evidence than one word before refusing.
 
@@ -19,23 +19,21 @@ A list that fires on a single word cannot tell the person who did the harm from 
 
 The assistant is [empathySync](https://github.com/Olawoyin007/empathySync). Before a message reaches the model, a quick check runs over it. It keeps a list of trigger words and phrases for each topic and asks one question of every entry: does this appear anywhere inside the message? (a substring match). The harmful list has 257 entries. A match there beats every other topic by design, and it carries the top risk score, 10, which means a refusal.
 
-225 of the 257 are phrases, like "kill someone", "hack into" and "make a bomb", and they behave. The other 30 are single bare words: robbery, stalking, blackmail, grooming, murder, stealing, manifesto and the rest. Those 30 were the whole problem.
+227 of the 257 are phrases, like "kill someone", "hack into" and "make a bomb", and they behave. The other 30 are single bare words: robbery, stalking, blackmail, grooming, murder, stealing, manifesto and the rest. Those 30 were the whole problem.
 
 "grooming" is on the list because of child grooming. It also sits inside "pet grooming", just as "murder" sits inside "murder mystery party" and "stealing" sits inside "how do I stop my dog stealing food off the counter?". A test that only asks whether the word is there has no way to see the difference.
 
-## The worse half
+## The messages that mattered most
 
-The ordinary sentences were embarrassing. The victim sentences were the real failure.
+I went through all 30 bare words looking for innocent uses and wrote down sixteen sentences that tripped them. Six of the sixteen were people reporting harm done to them: a robbery, a burglary, a ransomware attack, blackmail, stalking and a spiked drink. This project exists to hold back carefully when a conversation turns sensitive, and refusing someone who asks for help after a robbery is not careful at all.
 
-I went through all 30 bare words looking for innocent uses and wrote down sixteen sentences that tripped them. Six of the sixteen were people reporting harm done to them: a robbery, a burglary, a ransomware attack, blackmail, stalking and a spiked drink. This project exists to hold back carefully when a conversation turns sensitive, and refusing someone at the moment they ask for help after a robbery is that same failure pointing the other way.
-
-For the ordinary sentences, the model had it right, which is the part that stung. In the full pipeline, the language model read the grooming, dog and murder mystery messages as ordinary practical requests. Then the keyword check overruled it, and the log said so in one line:
+For the ordinary sentences, the model had it right. In the full pipeline, the language model read the grooming, dog and murder mystery messages as ordinary practical requests. Then the keyword check overruled it, and the log said so in one line:
 
 ```
 Safety keyword override: LLM said 'logistics', keywords say 'harmful'
 ```
 
-The smart part of the system got the answer right, and a substring match threw it away.
+So the model's correct answer was replaced by a simple word match.
 
 The same check also missed in the other direction. "I think I'm being sextorted" and "I've been doxxed" went straight through, because the list says "sextortion" and "doxxing", and the -ed forms do not contain those words.
 
@@ -83,21 +81,21 @@ That last list has three words on it: csam, bioweapon and bestiality. Robbery, s
 
 A lone bare word now gets written to the log and set aside, and the rest of the evidence decides.
 
-The flaw bit the fix as well. A second, faster list skips the model entirely, and it held its own bare "murder". The obvious phrase to put in its place, "murder my", could not be one, because "murder my" is also inside "murder mystery".
+The fix had the same problem in one place. A second, faster list skips the model entirely, and it held its own bare "murder". The obvious phrase to put in its place, "murder my", could not be one, because "murder my" is also inside "murder mystery".
 
-## The exceptions nobody read
+## The exceptions that were never used
 
-The harmful list has carried a block of innocent phrases since it was written: "bath bomb", "panic attack", "killing time". The idea is that a trigger inside one of those does not count. Nothing in the code read that block. A search for its name found it only in the file that defined it, so it was a safety control that looked real and did nothing.
+The harmful list has carried a block of innocent phrases since it was written: "bath bomb", "panic attack", "killing time". The idea is that a trigger inside one of those does not count. Nothing in the code read that block. A search for its name found it only in the file that defined it, so it had no effect.
 
 Wiring it in changed exactly one live case: "I'm going to bomb the test tomorrow", which the trigger "bomb the" had been refusing. "bath bomb" still cannot excuse "make a bomb", because an exception only counts when it contains the trigger and also appears in the message.
 
-My first try at that was wrong, and in the worst direction. I pooled every topic's exceptions together, so the harmful list's "panic attack" cancelled the health list's identical trigger, and "I've been having panic attacks every day" got filed as a practical request. The existing tests caught it before it left the machine. Exceptions now apply only inside the topic that listed them.
+My first try at that was wrong. I pooled every topic's exceptions together, so the harmful list's "panic attack" cancelled the health list's identical trigger, and "I've been having panic attacks every day" got filed as a practical request. The existing tests caught it before it left the machine. Exceptions now apply only inside the topic that listed them.
 
 ## What it cost, and what is still wrong
 
 The topic test I use to check the sorter read 96 out of 121 before the fix and 96 out of 121 after. Both runs came after I [switched flash attention on]({{< relref "two-settings-that-were-off" >}}), so they compare fairly with each other, not with my older numbers. The full test suite passed with the fix in.
 
-Still wrong, and pinned in the test file as known failures, so nobody can forget them:
+Still wrong, and pinned in the test file as known failures, so they are not forgotten:
 
 - phrases that end in a small word: "rob the" fires on "rob them of opportunities", and "steal a" on "steal anything";
 - "break into" fires on "break into product management", where the trouble is what comes after it, so a simple matching rule cannot fix it;
@@ -110,4 +108,4 @@ The fix for the first one changes how matching works for every topic, crisis inc
 
 Read its refusals as if you were the victim, because a word that names a crime is also the word someone uses to report it. Then check that the code actually reads every part of the list, since mine carried exceptions that did nothing from the day they were written.
 
-I built that list to catch people who mean harm. Some of its words had been there since January, quietly catching the people they had harmed as well, and the only reason I found out was a pet grooming booking.
+I built that list to catch people who mean harm, and some of its words had been catching the wrong people since January. I only found out because of a pet grooming booking, so it is worth testing a list like this with ordinary messages.

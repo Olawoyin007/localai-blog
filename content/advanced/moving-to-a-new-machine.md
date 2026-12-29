@@ -7,7 +7,7 @@ description = "Models can be downloaded again; your data cannot. What moving a w
 authorship = "human-ai"
 +++
 
-When my old box had to be replaced, I did not just have files to copy. I had a whole running world to move: models, databases, background jobs, apps my day depends on. All of it living on one machine that was about to be gone.
+When my old box had to be replaced, I did not just have files to copy. I also had models, databases, background jobs and apps I use every day, all on that one machine.
 
 Moving it taught me more than setting it up did. Here is what I would tell you before you move your own, so your day is calmer than my first one was.
 
@@ -31,7 +31,7 @@ One distinction reorganised how I think about all of it.
 
 **Models are reproducible.** Delete one, and you can pull it again tomorrow, byte for byte. They are big and annoying to move, but they are never *lost*.
 
-**Your data is not.** Your documents, your notes, your app's history, your database - there is exactly one copy, and if the migration eats it, it is gone. So that is what you protect first and hardest. Back it up *before* you touch the old machine, not during the move.
+**Your data is not.** Your documents, your notes, your app's history, your database - there is exactly one copy, and if you lose it in the move, it is gone. So that is what you protect first and hardest. Back it up *before* you touch the old machine, not during the move.
 
 And do not trust a backup you have not checked. Every time I restored a database, I counted the rows against what the old one had - "353 documents, 6,933 chunks." Either the numbers match, or they do not. "It restored without an error" is not the same as "it is all there."
 
@@ -39,14 +39,14 @@ And do not trust a backup you have not checked. Every time I restored a database
 
 At the end, the temptation is to see everything running and call it done. I have learned to spend the extra ten minutes going service by service and actually *using* each one. Ask the model a real question. Open the app and click something. Check the job ran.
 
-A service can start cleanly and still be broken - pointing at the wrong data, missing a setting, quietly answering nonsense. The only real test is to use it the way you do every day.
+A service can start cleanly and still be broken - pointing at the wrong data, missing a setting, giving wrong answers. The only real test is to use it the way you do every day.
 
-## Keep your scars written down
+## Write down what broke
 
-My runbook has a section I am oddly proud of: the things that broke *last* time, and the fix for each. So the second migration simply skipped the trial-and-error of the first. Every painful hour I spent once became a single line I never had to relearn.
+My runbook has a section for the things that broke *last* time, and the fix for each. So the second migration simply skipped the trial-and-error of the first. Each problem became one line I did not have to work out again.
 
-That list is worth more than the rest of the runbook combined. Your past self already paid for those lessons. Write them down so you only pay once.
+That list has been the most useful part of the runbook.
 
 You do not need a rack of services for any of this to matter. Moving a single local setup to a new laptop has the same shape.
 
-A migration feels frightening because it looks like one huge leap. Really it is a list of small correct steps, and the calm comes from having written the list before you needed it.
+A migration looks like one big step, but it is a list of small ones. Writing the list first makes it much calmer.

@@ -2,14 +2,14 @@
 title = "What a model actually costs: the context, not the weights"
 topic = "Memory"
 date = 2026-10-04
-description = "A 4.4GB model asked for 21GB and took the machine down. The weights were never the problem."
+description = "A 4.4GB model needed 21GB of memory. Most of that was room for the conversation, not the model itself."
 weight = 2
 authorship = "human-ai"
 +++
 
-A 4.4GB model took my machine down. It asked for 21GB.
+I loaded a 4.4GB model and it asked for 21GB of memory, which was more than my machine had free.
 
-The weights were never the problem. I had been choosing models by file size for months, which turns out to be choosing by the smaller of the two numbers that matter.
+I had been choosing models by file size for months. The file size turned out to be the smaller of the two numbers that matter.
 
 **A model's memory cost is mostly its context window**, so check that before you check its size.
 
@@ -24,9 +24,9 @@ memory breakdown [MiB] | total  free  | self = model + context + compute |
 
 Read the right-hand bracket. **4,403 MiB is the weights. 16,384 MiB is the cache for the conversation.** The cache is nearly four times the model.
 
-It needed 21,023 MiB. There were 19,647 free, because something else was holding the rest. So it died. On a machine where [everything shares one pool]({{< relref "one-machine-two-engines" >}}), that is not a model crashing.
+It needed 21,023 MiB. There were 19,647 free, because something else was holding the rest. So it stopped. On a machine where [everything shares one pool]({{< relref "one-machine-two-engines" >}}), running out affects everything, not only the model.
 
-{{< fig src="/image/posts/weights-vs-cache.svg" class="diagram" alt="A stacked bar: 4.4 GB of weights, 16 GB of context cache, totalling 21 GB, overshooting a marked line at 19.6 GB free." caption="The small block on the left is the model. The rest is room it reserved for a conversation nobody was going to have." >}}
+{{< fig src="/image/posts/weights-vs-cache.svg" class="diagram" alt="A stacked bar: 4.4 GB of weights, 16 GB of context cache, totalling 21 GB, overshooting a marked line at 19.6 GB free." caption="The small block on the left is the model. The rest is room it reserved for a much longer conversation." >}}
 
 And the reason it wanted 16GB of cache is that `llama3.1` declares a context length of **131,072 tokens**, and nothing in my setup had told it to use less. The actual job was summarising about 200 lines of log, roughly 10,300 tokens. A twelfth of what it reserved room for.
 
@@ -73,7 +73,7 @@ The cache does not scale the way you brace for. Once the context is sane, the we
 
 **As a server default**, with `OLLAMA_CONTEXT_LENGTH`. Ollama picks this based on how much memory you have, so on a large box it resolves high, which is exactly why every uncapped caller was getting the maximum.
 
-The server default is the only one that covers callers you do not control, and it is also the one with teeth: anything genuinely sending more than the cap gets **silently truncated**. No error, no warning. The caller gets a confident answer about the part that fitted.
+The server default is the only one that covers callers you do not control, and it is also the one to be careful with: anything sending more than the cap gets **silently truncated**. No error, no warning. The caller gets a confident answer about the part that fitted.
 
 So cap per request where you own the caller, use the server default for the ones you cannot reach, and never set it below the longest prompt anything on the box legitimately sends.
 
@@ -85,14 +85,14 @@ Which is why I pinned two of my own services to the same number rather than lett
 
 I have not confirmed that from the source. The cost of being wrong is one wasted gigabyte and the cost of matching the numbers anyway was 0.17GB, so I matched them without proving the premise.
 
-## Why it hid for so long
+## Why I did not notice sooner
 
 **The default looks like a decision.** Nothing warns you that a model just reserved 131,072 tokens of cache. The line that says so is one of forty, and it reads as information rather than a problem.
 
-**It only bites when something else is holding memory.** That hourly job had been asking for 21GB for weeks, on a box that normally had 110GB free. Completely invisible. It became a crash the day a large model was loaded alongside it. The job did not change. The conditions did.
+**It only shows when something else is holding memory.** That hourly job had been asking for 21GB for weeks, on a box that normally had 110GB free. I never noticed. It became a problem the day a large model was loaded alongside it. The job did not change. The conditions did.
 
-**Truncation is silent.** Cap too low and nobody gets an error. They get an answer about the part that fitted, which is a far worse failure than a crash, because nothing tells you it happened.
+**Truncation is silent.** Cap too low and nobody gets an error. They get an answer about the part that fitted, and nothing tells you it happened.
 
 The arithmetic is the same on any machine, and smaller machines feel it sooner. Read a model's declared context before you download it, bring it down to something sensible, and then stop squeezing.
 
-I spent months comparing file sizes, because file size is the number everyone puts in the model's name. The number that actually took my machine down was never printed there at all.
+I spent months comparing file sizes, because file size is the number everyone puts in the model's name. The other number is the context, and it is worth checking first.

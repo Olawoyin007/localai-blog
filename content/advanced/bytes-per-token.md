@@ -27,7 +27,7 @@ My box reads memory at 273 GB/s. That figure is fixed in the hardware and nothin
 
 A **dense** model reads every single weight it has, for every token. A **mixture-of-experts** model holds a lot of weights but only reads the few it picks each time.
 
-So the size on disk tells you what has to *fit*. It does not tell you what has to be *read*. Those are different questions, and only the second one sets speed. (What has to fit is its own trap, and mostly [not the weights]({{< relref "what-a-model-costs" >}}).)
+So the size on disk tells you what has to *fit*. It does not tell you what has to be *read*. Those are different questions, and only the second one sets speed. (What has to fit is a separate question, and mostly [not the weights]({{< relref "what-a-model-costs" >}}).)
 
 Three models, measured on my box, forcing exactly 300 tokens of output each time:
 
@@ -80,7 +80,7 @@ So I went looking at what the newest large models actually weigh:
 
 Every newest-generation large model lands between 150 and 200GB. On this box they do not load at all.
 
-And then the find that changed how I pick: `Qwen3-Next-80B-A3B` runs at **33.3 tok/s** while holding 80 billion parameters of knowledge. My actual flagship, the 122B, manages 13 to 25. The smaller one is faster *and* it holds 74GB instead of 89.
+One of them changed how I pick: `Qwen3-Next-80B-A3B` runs at **33.3 tok/s** while holding 80 billion parameters of knowledge. My actual flagship, the 122B, manages 13 to 25. The smaller one is faster *and* it holds 74GB instead of 89.
 
 So on a machine like this, flagship does not mean the biggest model that fits. It means **the sparsest model with enough knowledge in it.** Two conditions, and most people only check the first.
 
@@ -104,7 +104,7 @@ Across the three I have measured, the honest range is the file size times somewh
 
 ## The thing that does not change speed
 
-One last trap, because I fell into it. Modern models have a reasoning setting that controls how much they think before answering. I measured the 27B at every level:
+One last thing I got wrong. Modern models have a reasoning setting that controls how much they think before answering. I measured the 27B at every level:
 
 | Setting | tok/s |
 |---|---|
@@ -121,4 +121,4 @@ You do not need a 122-billion model, or this box, for any of this to apply. Find
 
 There is a second half to this, because storing a model in fewer bits means reading fewer bytes, which makes [quantization a speed setting]({{< relref "fewer-bits-is-faster" >}}) and not only a way to fit.
 
-I spent real hours looking for a setting that would speed up that 27B. There was never one to find. On a machine like this, going faster means choosing a model that reads less.
+No setting was going to speed up that 27B. On a machine like this, going faster means choosing a model that reads less.

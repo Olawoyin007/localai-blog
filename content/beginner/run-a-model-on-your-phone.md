@@ -58,7 +58,7 @@ There is no server on the other end. The AI is *on the phone itself*. With every
 
 ## A few notes
 
-- **It will be slower** than a laptop or a cloud app, and the small models are less clever. That is normal. You are running AI on a phone, which is a small miracle in itself.
+- **It will be slower** than a laptop or a cloud app, and the small models are less clever. That is normal. You are running AI on a phone, after all.
 - **Bigger models will struggle or refuse.** Stick to the 1B-2B range on a phone. If it gets hot or sluggish, pick a smaller one.
 - **Your phone may already have one built in** (recent phones ship with a small on-device model), but the app above is the reliable way to try it yourself today, on almost any phone.
 
@@ -73,6 +73,6 @@ There is no server on the other end. The AI is *on the phone itself*. With every
 
 ## Wow, on a phone
 
-You just ran an AI, offline, on the device in your pocket. A year ago most people would have told you that was impossible.
+You just ran an AI, offline, on the device in your pocket.
 
 If you have not yet done it on a computer, that path is even simpler and the models are smarter - see [run your first model]({{< relref "run-your-first-model" >}}). And if you want to understand what you just ran, [what a local LLM is]({{< relref "what-is-a-local-llm" >}}) explains it in plain words.

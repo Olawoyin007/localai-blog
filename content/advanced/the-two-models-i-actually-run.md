@@ -3,7 +3,7 @@ title = "The two models I actually run: one to think with, one to work with"
 topic = "Tools"
 date = 2026-06-07
 weight = 18
-description = "One model to think with and one to hand tasks to. The second one thought for 26 seconds and did nothing, and the fix was a single flag."
+description = "One model to think with and one to hand tasks to. Why I keep two, and the one setting that made the second one work."
 authorship = "human-ai"
 +++
 
@@ -21,11 +21,11 @@ With any thinking model, the reasoning is only a feature if it is kept separate 
 
 My agentic flagship is **Qwen3-Coder** - a coding-focused model I run as a local, private version of a Claude-Code-style helper. I do not chat with this one. I give it a job and let it use tools: read a file, run a command, edit code, check the result.
 
-This one taught me the most important lesson on the whole box, and it did it by *failing quietly*.
+This one needed an extra setting before it worked.
 
-The model was clearly capable. But when I connected my agent to it, it would "think for 26 seconds" and then... nothing. No answer. No action. Just a stall.
+The model was capable. But when I connected my agent to it, it would "think for 26 seconds" and then do nothing.
 
-To use a tool, a model speaks a little structured language - "call this tool, with these inputs." The model *was* speaking it. But the server was passing that language through as if it were plain chat text, so the agent on the other end saw neither a real answer nor a real tool call. A capable model, a working agent, and between them a translation that never happened.
+To use a tool, a model speaks a little structured language - "call this tool, with these inputs." The model *was* speaking it. But the server was passing that language through as if it were plain chat text, so the agent on the other end saw neither a real answer nor a real tool call. The model and the agent both worked, but the message between them was not being translated.
 
 The fix was a single setting - a "tool-call parser" that teaches the server to recognise the model's tool language and hand it over properly:
 
@@ -35,9 +35,9 @@ The fix was a single setting - a "tool-call parser" that teaches the server to r
 
 One flag, and the stall became a working agent.
 
-There was a second, smaller trap right after: an agent reserves a big chunk of space for its own answer, and if you have not left the model enough room to write, it runs out mid-task. So agentic models need two things a chat model does not: the right tool-call translation, and enough output room to actually finish.
+There was one more thing to set: an agent reserves a big chunk of space for its own answer, and if you have not left the model enough room to write, it runs out mid-task. So agentic models need two things a chat model does not: the right tool-call translation, and enough output room to actually finish.
 
-A brilliant model with the wrong plumbing does nothing at all, and it fails silently. If your local agent ever "hangs" doing nothing, suspect the tool-call plumbing long before you blame the model.
+If your local agent ever "hangs" doing nothing, suspect the tool-call plumbing long before you blame the model.
 
 ## Why two, not one
 

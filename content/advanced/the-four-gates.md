@@ -3,13 +3,13 @@ title = "The four gates: why a model runs on your machine, or doesn't"
 topic = "Memory"
 date = 2026-08-02
 weight = 3
-description = "Fitting in memory is only the first of four checks a model has to pass on your machine. Four models of mine each fell at a different one."
+description = "Fitting in memory is only the first of four checks a model has to pass on your machine. Here are all four, with an example of each."
 authorship = "human-ai"
 +++
 
 Most people run one test on a model: does it fit in memory? If the numbers look okay, they download it and expect it to work.
 
-I used to think that too. Then I actually tried to run a string of big models on my own machine, and watched them fail in four completely different ways. A model does not simply "run" or "not run." It has to pass **four separate gates**, and it can die at any one of them. Only the first is easy to check.
+I used to think that too. Then I actually tried to run a string of big models on my own machine, and they failed in four different ways. A model does not simply "run" or "not run." It has to pass **four separate gates**, and it can stop at any one of them. Only the first is easy to check.
 
 Here they are, in the order you hit them. They apply whether you are on a phone or a server - only the sizes change.
 
@@ -19,9 +19,9 @@ Every model has to fit in your memory to run at all. The rough maths is one line
 
 Two things that line does not include. A higher quality setting is a bigger file, sometimes double. And the weights are only part of the bill: the conversation needs room too, and on a large machine that can be [several times the size of the model]({{< relref "what-a-model-costs" >}}). Gate 1 is a floor, not a budget.
 
-I wanted to run **DeepSeek V4 Flash** (284 billion) after a wave of excited posts about it. One line of that maths said it needed far more memory than *my machine* has. Note the emphasis: there is nothing wrong with the model. It is simply bigger than my memory, and no amount of trying changes that. It never even got downloaded. The only way to "fit" it was to shrink it so hard it got dumber than a smaller model I could already run well.
+I wanted to run **DeepSeek V4 Flash** (284 billion) after a wave of excited posts about it. One line of that maths said it needed far more memory than *my machine* has. Note the emphasis: there is nothing wrong with the model. It is simply bigger than my memory, and no amount of trying changes that. It never even got downloaded. The only way to "fit" it was to shrink it so much that a smaller model I already had would do better.
 
-This gate is free to check before you download a single byte. You do not even have to do the maths by hand - a small terminal tool called [llmfit](https://www.llmfit.org/) reads your machine and tells you which models will fit and how fast they will run. Check first. It kills most of the hype in one line.
+This gate is free to check before you download a single byte. You do not even have to do the maths by hand - a small terminal tool called [llmfit](https://www.llmfit.org/) reads your machine and tells you which models will fit and how fast they will run. Check first.
 
 ## Gate 2 - Does your software know it?
 
@@ -41,9 +41,9 @@ There is no clever trick for this one. You note it, set it aside, and try again 
 
 ## Gate 4 - Do the fast parts run on your chip?
 
-This is the sneaky one. A model can fit, be understood, and load completely - and still die on the very first message.
+This one is easy to miss. A model can fit, be understood, and load completely, and still fail on the first message.
 
-That happened to me with **Mistral Small 4**. It fit comfortably. It loaded. The engine came up and said it was ready. Then I sent the first message, and it crashed before a single word came back. Deep inside, the fast maths that the model needs would not run on *my particular chip* - my hardware is a slightly different generation than the one those fast parts were written for. This is the clearest "my machine, not the model" of all four: Mistral Small 4 runs fine for plenty of people. It just could not run on mine, yet.
+That happened to me with **Mistral Small 4**. It fit comfortably. It loaded. The engine came up and said it was ready. Then I sent the first message, and it crashed before answering. Deep inside, the fast maths that the model needs would not run on *my particular chip* - my hardware is a slightly different generation than the one those fast parts were written for. This is the clearest "my machine, not the model" of all four: Mistral Small 4 runs fine for plenty of people. It just could not run on mine, yet.
 
 "Fits" and "loads" tell you *nothing* about whether it will actually answer. This gate stays invisible until the first real message. It is the one that surprised me most - and again, [r/ollama](https://www.reddit.com/r/ollama/) is where you find out whether a crash is your setup or your chip generation. (Same as before: go in for your one answer, leave when you have it, and do not measure yourself against anyone posting there.)
 

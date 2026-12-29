@@ -1,15 +1,15 @@
 +++
-title = "Two settings that were off, and the speedup that wasn't there"
+title = "Two settings that save memory, and what they change"
 topic = "Speed"
 date = 2026-11-05
 weight = 9
-description = "Flash attention and a quantised KV cache cut one model's footprint by 42% for no speed cost. The 4x speedup I measured first turned out to be a cold machine."
+description = "Flash attention and a quantised KV cache cut one model's footprint by 42% with no loss of speed. They do change the answers a little, so test before you rely on them."
 authorship = "human-ai"
 +++
 
 I wrote a while ago about [what a model actually costs]({{< relref "what-a-model-costs" >}}), and the answer was its context, not its weights. That post stops at one lever: cap the context. There are two more, both of them off by default on my machine, and I had never touched either.
 
-So I measured them. The result was better than I expected on memory, and included a four-times speedup that did not exist.
+So I measured them. The result was better than I expected on memory, and my first speed numbers turned out to be wrong.
 
 The memory saving is real, and it costs no speed. It is not entirely free, though: **both settings change what the model says**, so turning them on is a change to write down, not a tidy-up.
 
@@ -52,9 +52,7 @@ Flash attention on its own takes off 2.3 GB. Moving the cache to 8-bit takes ano
 
 That shape should look familiar if you read the context post. The first cut is worth gigabytes and the second is worth scraps. Take the first one and stop.
 
-## The speedup that wasn't there
-
-I nearly published the wrong table.
+## My first speed numbers were wrong
 
 My first run of that table did not look like the one above. It looked like this:
 
@@ -65,9 +63,7 @@ My first run of that table did not look like the one above. It looked like this:
 | on | q8_0 | 45.3 |
 | on | q4_0 | 46.1 |
 
-Ten to forty-six. A four-times speedup, in a tidy ascending line, exactly where the story wanted one. I had a headline.
-
-Then I ran it again, because I have written down somewhere that you should. The same settings, second time:
+That looks like a four-times speedup. Then I ran the same settings a second time:
 
 ```
 off  f16   42.6 tok/s
@@ -78,7 +74,7 @@ The first row had moved by four times. Nothing had changed except that the machi
 
 I ran it twice more. Every configuration settles between 41 and 46 tokens a second, and the differences between them are smaller than the noise within them. **Flash attention did not make it faster. The first measurement was taken on a cold box and I read a loading cost as a performance result.**
 
-Note which column survived. The memory figures repeat across all four runs to within 0.15 GB. The speed figures were nonsense until the third pass. One of those columns was measuring a property, the other was measuring my impatience.
+Note which column survived. The memory figures repeat across all four runs to within 0.15 GB. The speed figures only settled after the machine had warmed up.
 
 ## Does the smaller cache make it worse?
 
@@ -102,4 +98,4 @@ Flash attention first, then the cache at 8-bit, and I would stop there. On this 
 
 **That advice is about memory, not quality.** I have two prompts on one model, which is far too little to call the 8-bit cache safe. Before you rely on it, take a few questions you already know the answers to, ask them with the setting off and then on, and compare.
 
-The second time I ran that table I was mildly annoyed, because the good headline evaporated. What I got instead was a smaller true number and a reminder that I had written the rule I nearly broke.
+The speedup was not real, but the memory saving is. Running a test more than once is how you tell the two apart.

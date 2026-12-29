@@ -1,17 +1,17 @@
 +++
-title = "Setting up a DGX Spark for local LLMs: what it's good at, and where it bit me"
+title = "Setting up a DGX Spark for local LLMs: what went well, and what didn't"
 topic = "Setup"
 date = 2026-08-10
 weight = 5
-description = "128GB of memory shared between processor and GPU is why a 100B model runs on a box the size of a small book. It is also how one setting put it in a reboot loop."
+description = "A small box with 128GB of shared memory, big enough for a 100B model. What it is good at, how I set it up, and the memory setting to be careful with."
 authorship = "human-ai"
 +++
 
-I run my whole local setup on a DGX Spark now. Mine is the ASUS version, a small box that sits on a desk and holds models a normal graphics card could never fit. This is how setting it up went: what it is good at, and the one edge that reached out and bit me.
+I run my whole local setup on a DGX Spark now. Mine is the ASUS version, a small box that sits on a desk and holds models a normal graphics card could never fit. This is how setting it up went: what it is good at, and the one setting that caught me out.
 
 {{< fig src="/image/posts/the-box.jpg" alt="A small dark ASUS mini-PC with a finned front, sitting on a desk." caption="The whole thing." >}}
 
-The whole box lives on a single idea, unified memory. That idea is why it is special, and also how it will reboot itself if you get greedy.
+The whole box lives on a single idea, unified memory. That idea is why it is special, and also why it can reboot if you give a model too much.
 
 ## What it actually is
 
@@ -31,28 +31,26 @@ You are not wiring this from scratch. NVIDIA ships "playbooks" (a public GitHub 
 
 That is the whole serving platform. Image generation, fine-tuning, faster engines - all of it is install-on-demand from the same playbooks, added the day you actually need it. The wiring is the easy part. Your job is deciding what to run, and how much memory to hand it, which is where the trouble started.
 
-## The edge that bit hardest
+## The setting to be careful with
 
-Unified memory is the gift and the trap, and they are the same feature.
+Because the processor and the GPU share one pool, a setting that is too high does not just fill "the GPU." It also uses the memory the operating system needs.
 
-Because the processor and the GPU share one pool, a greedy setting does not just fill "the GPU." It eats the memory the operating system itself needs to stay alive.
-
-I told vLLM it could take 85% of memory, and loaded a 122-billion model. It asked for more physical memory than the machine has. The box ran out, panicked, and hard-rebooted itself. Then it got worse: I had set the container to restart on boot, so the machine came back up and immediately loaded the same too-big model again. A reboot loop, built out of one number I chose.
+I told vLLM it could take 85% of memory, and loaded a 122-billion model. It asked for more physical memory than the machine has. The box ran out of memory and rebooted. I had also set the container to restart on boot, so the machine came back up, loaded the same model and rebooted again.
 
 The fix was dull and correct. Give each model a right-sized memory budget instead of a flat percentage, and do not auto-load a model on boot. Now the box starts clean with nothing loaded, and I load a model by hand when I want one.
 
-On unified memory, "how much memory does this model get" is a safety setting. **Set it too high and you gain no speed; you take the whole machine down.**
+On unified memory, "how much memory does this model get" is a safety setting. **Set it too high and you gain no speed, and the whole machine can restart.**
 
 ## The other limits
 
 - **128GB is the ceiling for everything, not spare VRAM.** A model whose raw weights are 136GiB (about 145GB) simply never fits, unquantized. You live on quantized models (smaller, compressed versions). That is fine, but "128GB" is not "128GB of free room for anything you like."
-- **arm64 bites.** Some software has no build for this processor family. You will hit "there is no image for your architecture" walls that an ordinary x86 machine would never see. Budget time for it.
-- **The chip is new.** It is recent NVIDIA hardware, and some model files trip loader bugs you end up reporting upstream and waiting on. Bleeding edge cuts both ways.
+- **Not everything runs on arm64.** Some software has no build for this processor family. You will hit "there is no image for your architecture" walls that an ordinary x86 machine would never see. Budget time for it.
+- **The chip is new.** It is recent NVIDIA hardware, and some model files trip loader bugs you end up reporting upstream and waiting on.
 - **One heavy model at a time.** With vLLM, switching which model is loaded costs real time - a couple of minutes for a small one, closer to ten for the giant.
 - **Models are huge.** You need external drives. The internal disk fills faster than you expect.
 
 If you want a quiet, offline box to experiment with genuinely large models - run several tools side by side, even try training your own - this is rare and good at its size. Almost nothing else this small lets you hold a 100B model in your own room with the network cable unplugged.
 
-If you want a no-thought replacement for the cloud, or you depend on software with no arm64 build, or you were picturing 128GB of spare graphics memory to fill however you like - you will spend your first week fighting it.
+If you want a no-thought replacement for the cloud, or you depend on software with no arm64 build, or you were picturing 128GB of spare graphics memory to fill however you like - this may not be the right machine for you.
 
-It is a capable, slightly sharp-edged machine for experiments. Respect the memory, and it is a lovely thing to have sitting on a desk.
+It is a capable machine for experiments. Keep an eye on the memory, and it is a lovely thing to have on a desk.

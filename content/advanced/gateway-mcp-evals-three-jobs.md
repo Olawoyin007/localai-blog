@@ -35,9 +35,9 @@ Adding tools through MCP does nothing about which model is behind the door, and 
 
 The first two are about wiring, and this one is about whether the result is true. An eval is just a way of checking answers against something you trust - a set of questions with known-good answers, or a second model acting as a judge, or your own eyes on a fixed list of hard cases.
 
-Without evals you're flying on vibes. You change the model, or add a tool, or tweak a prompt, and you *feel* like it got better. Evals turn that feeling into a number you can compare. Did the new setup answer 8 out of 10 of your real questions correctly, or 5? Before and after, same questions.
+Without evals you are guessing. You change the model, or add a tool, or tweak a prompt, and you *feel* like it got better. Evals turn that feeling into a number you can compare. Did the new setup answer 8 out of 10 of your real questions correctly, or 5? Before and after, same questions.
 
-This is the job people skip most, because it's the least fun and the only one with no shiny tool to install. But it's the only one of the three that can actually tell you the other two are helping. Change the gateway's model, run the eval. Add an MCP tool, run the eval. Otherwise you're guessing, confidently.
+This is the job people skip most, because it's the least fun and the only one with no shiny tool to install. But it's the only one of the three that can actually tell you the other two are helping. Change the gateway's model, run the eval. Add an MCP tool, run the eval. Otherwise you can't be sure.
 
 ## Same neighborhood, three jobs
 

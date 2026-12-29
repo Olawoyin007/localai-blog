@@ -21,7 +21,7 @@ The harness is the program sitting around the model, doing all the parts the mod
 - It **reads the reply**, and when the model writes "run this command," the harness is the thing that actually runs it, then pastes the result back in for the model to read.
 - It **runs the loop**: model speaks, harness acts, harness feeds the result back, model speaks again, round and round until the work is done.
 
-Picture a brilliant person with no hands and no short-term memory. They can think and talk, and nothing else. The harness is the assistant sitting next to them - keeping the notes, doing what they ask, handing them what they need, then asking the next question. Take the assistant away and the genius says one clever thing and forgets you exist.
+Picture a brilliant person with no hands and no short-term memory. They can think and talk, and nothing else. The harness is the assistant sitting next to them - keeping the notes, doing what they ask, handing them what they need, then asking the next question. Without the assistant, they can answer once and nothing more.
 
 {{< fig src="/image/posts/harness-loop.svg" class="diagram" alt="A four-step loop inside a box labelled harness. Only one of the four steps is the model." caption="Three of the four steps belong to the harness." >}}
 

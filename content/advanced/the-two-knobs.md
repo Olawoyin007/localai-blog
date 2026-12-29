@@ -1,8 +1,8 @@
 +++
-title = "The two knobs: one is free, one can reboot your box"
+title = "Two memory settings, and which one is safe to raise"
 topic = "Memory"
 date = 2026-10-26
-description = "One setting reserves memory up front, the other rations it. Raising the wrong one is free; raising the other can reboot the box."
+description = "One setting reserves memory when the server starts. The other only limits how long a conversation can get. Here is how to tell them apart."
 weight = 17
 authorship = "human-ai"
 +++
@@ -41,7 +41,7 @@ Maximum concurrency for 16,384 tokens per request: 45.14x
 
 Read that as: the shared pool is 15 GiB, it holds about 330,000 tokens in total, and at my 16k cap it could serve roughly 45 conversations at once.
 
-I am one person. I was rationing against a limit I was using one forty-fifth of.
+I am one person, so I was using about one forty-fifth of it.
 
 ## The change, and what it cost
 
@@ -68,12 +68,12 @@ Match the knob to what is actually in your way:
 
 **Conversations hitting the length wall, concurrency nowhere near the limit?** Raise the cap. It is free. This was my case and I could have done it months earlier.
 
-**Need more simultaneous users, or the pool genuinely cannot hold one full-length conversation?** Now you have to grow the pool, which means raising the memory fraction, and that one does cost. On a machine where [everything shares one pool of memory]({{< relref "one-machine-two-engines" >}}), over-reserving does not fail politely. Mine hard-rebooted at 0.85.
+**Need more simultaneous users, or the pool genuinely cannot hold one full-length conversation?** Now you have to grow the pool, which means raising the memory fraction, and that one does cost. On a machine where [everything shares one pool of memory]({{< relref "one-machine-two-engines" >}}), reserving too much can restart the whole computer. Mine rebooted at 0.85.
 
 So nudge that one. Leave headroom. The rule I kept for myself: **if it could run at 90 percent, give it 80.**
 
 The single line to watch is the concurrency figure in the startup log. Keep it comfortably above the number of conversations you actually have at once, and you are fine.
 
-None of this is specific to my hardware or my server. Anywhere a program reserves memory up front, find out which setting reserves and which one only rations, because they feel similar and behave nothing alike.
+None of this is specific to my hardware or my server. Anywhere a program reserves memory up front, find out which setting reserves and which one only rations, because they sound similar and do different jobs.
 
-I spent months writing around a limit that was costing me nothing to keep. The information that would have fixed it had been scrolling past every time the server started.
+I worked around that limit for months when I did not need to. The answer was in the startup log, so that is a good place to look first.

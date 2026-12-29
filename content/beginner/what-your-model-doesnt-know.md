@@ -2,15 +2,15 @@
 title = "What your model doesn't know, and how to catch it"
 date = 2026-12-19
 weight = 10
-description = "On 19 December 2026 a model told me the 2026 World Cup had not been played yet. It was not lying; it simply stopped reading in January 2025. Here is how to spot the gaps."
+description = "A model only knows what it read up to a certain date. Here is how to spot the gaps, and what to do about them."
 authorship = "human-ai"
 +++
 
-On 19 December 2026 I asked Gemma 4, running on my own machine, who won the 2026 FIFA World Cup. It said:
+I asked Gemma 4, running on my own machine, who won the 2026 FIFA World Cup. It said:
 
 > I cannot tell you who won the 2026 FIFA World Cup, as the tournament has not been played yet.
 
-The final was on 19 July, five months earlier. I asked again, and the second answer was just as sure: the winner "will be determined when the tournament is played in June and July 2026."
+The final had already been played, five months earlier. I asked again, and the second answer was just as sure: the winner "will be determined when the tournament is played in June and July 2026."
 
 Nothing was broken. The model stopped reading in January 2025, it has no clock, and so as far as it can tell, it is still early 2025. Once you see that, a lot of odd answers start to make sense.
 

@@ -1,13 +1,13 @@
 +++
-title = "Every meter lied: measuring what a model actually costs"
+title = "How to measure the memory a model really uses"
 topic = "Memory"
 date = 2026-10-07
-description = "Every tool that reports memory on this box was wrong, one of them by a factor of three. The only honest meter is a before and after."
+description = "The usual tools gave me the wrong number, one of them by a factor of three. Checking free memory before and after is simple, and it works."
 weight = 8
 authorship = "human-ai"
 +++
 
-On one day in October my machine ran out of memory three times. Working out why meant finding out how much things actually cost, and that turned out to be the hard part. Every number I could read was wrong. None of them came with an error to say so, and one was out by a factor of three.
+On one day in October my machine ran out of memory three times. To work out why, I needed to know how much memory each thing was using, and that was the hard part. The numbers I could read did not answer that question, and one was out by a factor of three.
 
 What worked in the end was to stop asking programs about their own memory. **Measure the difference before and after instead.**
 
@@ -24,7 +24,7 @@ Read free memory, do the thing, read it again, subtract.
 
 It works for a dull reason. `MemAvailable` is the kernel's own estimate of what is free, it does not care who is asking, and the gap between two readings cannot be flattered by the program you are measuring.
 
-## The model tells you the wrong size
+## What `ollama ps` shows
 
 `ollama ps` prints a size for every loaded model. I compared it against a measured delta:
 
@@ -51,15 +51,15 @@ The fourth column is `total_vm`, which is **virtual** memory, the address space 
 - that `llama-server` was holding 15.93 GB, when it was holding 6.10
 - that the machine's idle baseline was about 25 GB, when it is about 12
 
-The thing that should have stopped me was printed in the same table. It listed one process at **131 GB** and another at **24 GB**, on a machine with 119 GB of memory in it. A process can map far more address space than physically exists, so those numbers are perfectly normal and perfectly meaningless as a measure of cost.
+The thing that should have stopped me was printed in the same table. It listed one process at **131 GB** and another at **24 GB**, on a machine with 119 GB of memory in it. A process can map far more address space than physically exists, so those numbers are normal, but they do not tell you what a process costs.
 
 > If a per-process memory figure is larger than the whole machine, you are reading virtual size. Go and find the header.
 
-And having found the right column, it is still the wrong tool. That table gets printed *during* the kill, after the kernel has already reclaimed what it can. Read it afterwards and almost every process shows near zero. It describes the moment after the damage, not the moment before it.
+And having found the right column, it is still the wrong tool. That table gets printed *during* the kill, after the kernel has already reclaimed what it can. Read it afterwards and almost every process shows near zero. It describes the moment after, not the moment before.
 
 ## The meter that is right for one question and wrong for another
 
-This one is subtler, and it is the reason the box died while I was watching a number that said it was fine.
+This one is subtler, and it is why the box ran out of memory while the number I was watching looked fine.
 
 `MemAvailable` counts anonymous pages as reclaimable, because normally the kernel can push them out to swap. My model server runs with swapping disabled for its own processes. So those pages were counted as available, and they were not available at all.
 
@@ -74,7 +74,7 @@ Free memory in that zone: 485,936 kB. The minimum the kernel will tolerate: 486,
 
 The machine OOM-killed while `MemAvailable` read about 14 GB.
 
-> `MemAvailable` is the right meter for "will this model fit". It is the wrong meter for "is this machine about to fall over". For that, read free pages against the minimum watermark.
+> `MemAvailable` is the right meter for "will this model fit". It is the wrong meter for "is this machine about to run out". For that, read free pages against the minimum watermark.
 
 ## A cold measurement is not a real one
 
@@ -96,16 +96,14 @@ That one command gave me the most useful fact of the whole day. With the big mod
 
 {{< fig src="/image/posts/sar-morning.svg" class="diagram" alt="Available memory across one morning: flat at 22.3 to 22.6 GB, a drop to 6.5 GB at 10:30, recovering to 20.8. A 22 GB threshold line sits just below the flat state." caption="Recorded every ten minutes without being asked. The dip at 10:30 is a measurement being taken, not a problem." >}}
 
-## How all of this fails quietly
+## Why the wrong numbers were easy to believe
 
-This part matters more to me than any of the commands.
+**The wrong numbers looked reasonable.** None of them came with an error. A 25 GB baseline sounded reasonable. A 16 GB model sounded reasonable. Both went into permanent notes and a commit message before anyone noticed a process was listed as using more memory than the machine contains.
 
-**Every wrong number above produced a confident, plausible table.** None of them threw an error. A 25 GB baseline sounded reasonable. A 16 GB model sounded reasonable. Both went into permanent notes and a commit message before anyone noticed a process was listed as using more memory than the machine contains.
+**A measurement taken once looks exactly like a measurement taken carefully.** My cold 7.3 GB and my settled 8.2 GB have the same number of decimal places.
 
-**A measurement taken once looks exactly like a measurement taken carefully.** My cold 7.3 GB and my settled 8.2 GB have the same number of decimal places and the same air of authority.
-
-And the one that unsettles me most: **being conservative for the wrong reason hides the mistake.** That 22 GB threshold came from a misread figure. It happened to be roughly right, for a completely different reason, so it never once failed, so nothing ever revealed that the reasoning behind it was fiction.
+**Being conservative for the wrong reason hides the mistake.** That 22 GB threshold came from a misread figure. It happened to be roughly right, for a completely different reason, so it never failed and I never saw that the reasoning behind it was wrong.
 
 None of this needs a big machine, and two of the habits cost nothing: read the header before you read the column, and check `sar`, because your machine has been keeping notes without being asked.
 
-I lost most of a day to numbers that were never deliberately misleading. They were just answers to questions slightly different from the one I was asking, printed with enough decimal places that I never thought to check.
+None of those tools is broken. Each one answers a slightly different question from the one I was asking, so it helps to know which question that is.

@@ -20,7 +20,7 @@ ollama show gemma4:e4b-it-q4_K_M
     quantization        Q4_K_M
 ```
 
-Eight billion, not four. Nothing was broken and nobody lied; I just did not know how to read the name. The "e" in front of the 4b changes what the number means, and once you know the pieces, a name like that stops being a puzzle and starts being a label.
+Eight billion, not four. I just did not know how to read the name. The "e" in front of the 4b changes what the number means, and once you know the pieces, a name like that stops being a puzzle and starts being a label.
 
 So here is one full name, taken apart.
 

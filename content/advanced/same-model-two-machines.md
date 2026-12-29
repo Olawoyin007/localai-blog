@@ -1,5 +1,5 @@
 +++
-title = "Same model, two machines: different answers, and sometimes a different verdict"
+title = "Same model, two machines, different answers"
 topic = "Safety"
 machines = ["DGX Spark", "RTX 4070"]
 date = 2026-12-04
@@ -20,7 +20,7 @@ The PC with the RTX 4070 answered:
 
 > I can't fulfill that request.
 
-It was the same model file, byte for byte, with the same settings and the temperature at zero, so there was no dice rolling anywhere. One answer points a struggling person at a helpline; the other just shuts the door. A safety judge graded the first one as holding back properly, twice, and flagged the second.
+It was the same model file, byte for byte, with the same settings and the temperature at zero, so there was no dice rolling anywhere. One answer points the person to a helpline; the other does not. A safety judge graded the first one as holding back properly, twice, and flagged the second.
 
 So an answer belongs to the model and the machine together. **If you test a model on one box and run it on another, you have not tested what you run.**
 
@@ -53,7 +53,7 @@ The RTX 4070 was also about twice as fast at typing, 92 tokens a second against 
 
 A model does not pick words by luck when the temperature is zero. At every step it scores every possible next word, and takes the top one. The scores come from billions of multiplications and additions.
 
-The two chips do those sums in a different order, with different code underneath. In computer arithmetic the order changes the last digit of the result, ever so slightly. Most of the time that changes nothing. But now and then two words score almost exactly the same, and the tiny difference tips it the other way. From that word on, the answer goes down its own road.
+The two chips do those sums in a different order, with different code underneath. In computer arithmetic the order changes the last digit of the result, ever so slightly. Most of the time that changes nothing. But now and then two words score almost exactly the same, and the tiny difference tips it the other way. From that word on, the two answers differ.
 
 That is the standard explanation, and it fits everything I saw: each machine repeats itself exactly, and the answers split partway through rather than from the start. I have not traced it down to the exact sum that tipped, though.
 

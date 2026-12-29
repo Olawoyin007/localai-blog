@@ -2,15 +2,15 @@
 title = "The words you keep seeing, in plain English"
 date = 2026-05-24
 weight = 6
-description = "Tokens, weights, quantization, AWQ4, GGUF. The words on every model page, explained once in plain English so they stop being a wall."
+description = "Tokens, weights, quantization, AWQ4, GGUF. The words on every model page, explained once in plain English."
 authorship = "human-ai"
 +++
 
-You have seen them. AWQ4. Tokens. Quantization. Words thrown around in forums and on model pages as if everyone already knows what they mean. They can be confusing, and honestly, a little intimidating.
+You have seen them. AWQ4. Tokens. Quantization. Words thrown around in forums and on model pages as if everyone already knows what they mean. They can be confusing at first.
 
 So let's calmly look at them, with the lens of simplicity. That is what this space is for.
 
-None of these are as hard as they look. Here are the ones you will bump into most, grouped so they build on each other. You do not need to memorise anything - read once, come back when a word jumps out, and they slowly stop being scary.
+None of these are as hard as they look. Here are the ones you will bump into most, grouped so they build on each other. You do not need to memorise anything - read once, come back when a word jumps out, and they slowly become familiar.
 
 ## The model itself
 
@@ -44,7 +44,7 @@ Almost every model you run at home has been shrunk to fit. These words are all a
 
 **Q4, Q6, Q8.** The shrink levels you see inside GGUF files. The number is the bits: Q4 is 4-bit (small), Q8 is 8-bit (larger, closest to the original). Q4 is the usual place to start.
 
-**"AWQ4"** - now you can read it yourself. It just means AWQ, at 4-bit. The wall was never that tall.
+**"AWQ4"** - now you can read it yourself. It just means AWQ, at 4-bit.
 
 ## Where it runs
 
@@ -54,6 +54,6 @@ Almost every model you run at home has been shrunk to fit. These words are all a
 
 **Local vs cloud.** Local means the model runs on *your* machine. Cloud means it runs on someone else's servers, far away. This whole site is about local.
 
-## That is most of the wall gone
+## That is most of them
 
 You do not need all of these at once. Each one clicks into place the first time you actually run a model and see it for yourself. Keep this page handy, come back when a new word jumps out at you, and remember the rule this whole site runs on: calm beats clever, every time.

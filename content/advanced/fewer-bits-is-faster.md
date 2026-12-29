@@ -2,7 +2,7 @@
 title = "Fewer bits is faster: what quantization buys, and what it costs"
 topic = "Speed"
 date = 2026-09-27
-description = "Quantization is sold as a way to fit a model in. On a bandwidth-limited box it is also the main speed control, and its quality cost lands somewhere surprising."
+description = "Quantization is sold as a way to fit a model in. On a bandwidth-limited box it is also the main speed control, and most everyday tasks barely notice the difference."
 weight = 13
 authorship = "human-ai"
 +++
@@ -26,7 +26,7 @@ Note the second row says expected. That is arithmetic, not a measurement, and I 
 
 ## Four bits does not halve the file
 
-Here is the first trap, found while planning rather than after. Naive maths says 8 bits to 4 bits turns a 29GB file into something near 15GB. The real 4-bit builds of that model are **21 to 23GB**.
+I found this one while planning. Simple maths says 8 bits to 4 bits turns a 29GB file into something near 15GB. The real 4-bit builds of that model are **21 to 23GB**.
 
 The gap is because not every layer gets squeezed. Some stay at higher precision on purpose, because dropping them hurts too much. So you get most of the saving, never all of it, and the shortfall is different for every model.
 
@@ -41,7 +41,7 @@ Thirty seconds, and it replaces a guess with a number.
 
 ## The smaller file wins, even when the format is worse
 
-The second trap caught me because I was being clever.
+I nearly picked the wrong format here.
 
 My box is Blackwell hardware, and NVFP4 is the 4-bit format built for it, with native support in the chip. Obviously the one to pick. Except for that 27B the NVFP4 build is 23.4GB and the plain AWQ build is 21GB.
 
@@ -60,9 +60,9 @@ These are the official numbers for that model, published rather than measured by
 | GPQA-Diamond, graduate reasoning | 88.38% | 88.69% | slightly up |
 | AIME 2026, competition maths | 98.67% | 84.00% | down 15 points |
 
-Hard graduate-level reasoning is untouched, and if anything a shade better, which is noise. Competition maths falls off a cliff.
+Hard graduate-level reasoning is untouched, and if anything a shade better, which is noise. Competition maths drops by 15 points.
 
-Both are difficult, and only one breaks.
+Both are difficult, but only one is affected.
 
 {{< fig src="/image/posts/quantization-quality.svg" class="diagram" alt="16-bit against 4-bit on two benchmarks: GPQA-Diamond 88.38 to 88.69, unchanged. AIME 2026 98.67 down to 84.00." caption="Same model, same drop in precision. One benchmark does not notice." >}}
 
@@ -80,4 +80,4 @@ In practice that means chat, coding, reading, summarising and retrieval are all 
 
 None of this needs my hardware. Wherever memory is the thing holding you back, check the real file size first, then pick the smaller file over the cleverer format.
 
-I went looking for how much quality 4 bits would cost me, expecting a flat tax across everything. What I found was a narrow hole, in one specific shape of problem, and most of what I actually do walks straight past it.
+I went looking for how much quality 4 bits would cost me, expecting a small loss across everything. What I found was a loss in one kind of problem, and most of what I do is not that kind.

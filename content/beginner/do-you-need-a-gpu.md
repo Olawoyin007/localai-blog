@@ -8,7 +8,7 @@ authorship = "human-ai"
 
 No. You can start today on the computer you already have.
 
-This is the question that stops most people before they begin. They read a forum thread about someone's expensive graphics card and quietly decide local AI is not for them. It is a false wall. You do not need to buy anything to take the first step.
+It is easy to read a forum thread about someone's expensive graphics card and decide local AI is not for you. You do not need to buy anything to take the first step.
 
 ## The one thing that actually matters: memory
 
