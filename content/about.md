@@ -8,7 +8,7 @@ title = "About Me"
 
 I'm **Femi**. This site is where I keep my notes on running AI on my own machines.
 
-I'm still learning, and I write things down as simply as I can: what I tried, what broke and what worked. If they help you too, that makes me happy.
+I write things down as simply as I can: what I tried, what broke and what worked. If they help you too, that makes me happy.
 
 </div>
 </div>
