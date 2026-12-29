@@ -1,14 +1,21 @@
-{{/* The homepage: a short intro, then two boxes. Each box is a hand-picked few, in
-     the order written here; everything else is one click away on the section page. */}}
+{{/* The homepage: a short intro, then the newest posts from every section as a plain list. */}}
 {{ define "main" }}
 <section class="hero">
   {{ .Content }}
 </section>
 
-<div class="boxes">
-  {{ partial "box.html" (dict "title" "Intro" "section" "/beginner" "more" "All Intro posts" "posts" (slice
-    "what-is-a-local-llm" "run-your-first-model" "now-what" "what-your-model-doesnt-know")) }}
-  {{ partial "box.html" (dict "title" "Plumbing" "section" "/advanced" "more" "All Plumbing posts" "posts" (slice
-    "setting-up-a-dgx-spark" "what-a-model-costs" "bytes-per-token" "same-model-two-machines")) }}
-</div>
+<section class="post-list">
+  {{ $posts := where .Site.RegularPages "Type" "in" (slice "beginner" "advanced" "wellbeing") }}
+  {{ range first 6 $posts.ByDate.Reverse }}
+  <article class="post-card">
+    <a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2></a>
+    {{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
+    <div class="meta">
+      <span class="section section--{{ .Section }}">{{ .CurrentSection.Title }}</span>
+      <span>{{ partial "dates.html" . }}</span>
+    </div>
+  </article>
+  {{ end }}
+</section>
+<p><a class="box-more" href="/latest/">All posts &rarr;</a></p>
 {{ end }}

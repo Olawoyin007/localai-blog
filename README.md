@@ -113,8 +113,8 @@ content/            your writing (one .md file per post)
 layouts/            the HTML templates (all commented)
   _default/         baseof (page shell), single (a post), list (a section), search,
                     rss (the feed - sends whole posts, not just the first lines)
-  partials/         head, header (nav), authorship (sticker), box (homepage), pager
-  index.html        the homepage (the posts in its two boxes are picked by name here)
+  partials/         head, header (nav), authorship (sticker), pager
+  index.html        the homepage (a short intro, then the 6 newest posts)
   wellbeing/        the Pause page: every note in full
   index.json        builds the search index (auto - don't edit)
   404.html          the "that page is not here" page (Caddy serves it, see below)

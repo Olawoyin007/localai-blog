@@ -15,6 +15,7 @@
   {{ .Content }}
   <div class="post-foot">
     {{ if eq .Type "beginner" }}<p>Stuck? Message me at <a href="mailto:SimplyLocalAI@gmail.com">SimplyLocalAI@gmail.com</a>.</p>{{ end }}
+    {{ if eq .Type "advanced" }}<p>Tried this? Tell me what happened: <a href="mailto:SimplyLocalAI@gmail.com">SimplyLocalAI@gmail.com</a>.</p>{{ end }}
     {{/* A quiet pointer to the next post in this section, in the order the section
          page lists them. The last post in a section gets nothing. */}}
     {{ if $showSection }}{{ with .PrevInSection }}

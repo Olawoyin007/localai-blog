@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang | default "en" }}">
 <head>{{ partial "head.html" . }}</head>
-<body{{ if .IsHome }} class="body--home"{{ else }}{{ with .Params.authorship }} class="body--{{ . }}"{{ end }}{{ end }}>
+<body{{ with .Params.authorship }} class="body--{{ . }}"{{ end }}>
   {{ partial "header.html" . }}
 
   <main>{{ block "main" . }}{{ end }}</main>

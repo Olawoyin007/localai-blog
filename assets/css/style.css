@@ -121,19 +121,13 @@ a { color: var(--link); }
 
 .post-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.55; margin: 0 0 0.5rem; }
 
-/* Homepage - a wider page with two quiet boxes side by side, stacked on small screens */
-.body--home { --measure: 56rem; }
-.boxes { display: grid; gap: 1.25rem; }
-@media (min-width: 48rem) { .boxes { grid-template-columns: 1fr 1fr; } }
-.boxes .box { display: flex; flex-direction: column; }
-.boxes .box-more { margin-top: auto; padding-top: 1rem; }
+/* A quiet box of links, used on About */
 .box { border: 1px solid var(--line); border-radius: 6px; padding: 1.3rem 1.4rem; }
 .box h2 { font-family: var(--mono); font-size: 1.1rem; margin: 0 0 0.4rem; color: var(--accent-ink); }
 .box-post { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--line-soft); color: var(--text); text-decoration: none; }
 .box-post h3 { font-size: 1rem; line-height: 1.4; margin: 0 0 0.25rem; }
 .box-post:hover h3 { color: var(--link); }
 .box-post p { color: var(--muted); font-size: 0.86rem; line-height: 1.5; margin: 0; }
-.box-post .post-date { margin-top: 0.4rem; }
 .box-more { display: inline-block; margin-top: 1rem; font-family: var(--mono); font-size: 0.82rem; text-decoration: none; }
 
 /* About - photo beside the intro, and the three sections in one box */
